@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>관리자 화면 목업 | 김앤조서울정형외과</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="../assets/knc-mark.png">
+<style>
+:root{--ink:#1B2530;--muted:#5D6975;--line:#DEE4EA;--bg:#F4F6F8;--navy:#30517C;--teal:#5D989E;--red:#B83A3A}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;font-size:.95rem;line-height:1.6}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:#1E2B3A;color:#C8D3DE;padding:20px 0}
+aside .brand{display:flex;gap:10px;align-items:center;padding:0 20px 20px;color:#fff;font-weight:700}
+aside .brand img{width:28px}
+aside button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:11px 20px;cursor:pointer}
+aside button[aria-current="page"]{background:rgba(255,255,255,.08);color:#fff;font-weight:700;box-shadow:inset 3px 0 var(--teal)}
+aside small{display:block;padding:16px 20px 6px;color:#7F8D9B;font-size:.75rem}
+main{padding:28px 32px}
+.bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:1.4rem}
+.mock{background:#FFF4D6;border:1px solid #EBD38D;color:#6B5310;padding:8px 14px;border-radius:8px;font-size:.85rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:1.1rem}
+.btn{border:0;border-radius:7px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn-p{background:var(--navy);color:#fff}
+.btn-l{background:#fff;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{background:var(--bg);font-size:.85rem;color:var(--muted)}
+.thumb{width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.on{color:#1E7A55;font-weight:700}.off{color:var(--muted)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{display:grid;gap:5px;font-weight:600;font-size:.9rem}
+.form input,.form select,.form textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:7px}
+.form .full{grid-column:1/-1}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:26px;text-align:center;color:var(--muted)}
+.checks{display:flex;gap:16px;font-weight:500}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .h{text-align:center;font-weight:700;color:var(--muted);font-size:.85rem;padding:4px}
+.cal .d{min-height:92px;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;font-size:.8rem;display:flex;flex-direction:column;gap:4px}
+.cal .d.sun b{color:var(--red)}
+.cal .d.blank{background:transparent;border:0}
+.cal .d button{font:inherit;font-size:.75rem;border:1px solid var(--line);background:#fff;border-radius:5px;padding:3px 4px;cursor:pointer;text-align:left}
+.cal .d button[data-off="true"]{background:#FBE9E9;border-color:#EBC0C0;color:var(--red);font-weight:700}
+.legend{font-size:.85rem;color:var(--muted);margin-top:10px}
+.panel[hidden]{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat span{color:var(--muted);font-size:.85rem}
+.stat b{display:block;font-size:1.5rem}
+@media (max-width:860px){.app{grid-template-columns:1fr}aside{display:flex;overflow-x:auto;padding:8px}aside .brand,aside small{display:none}aside button{white-space:nowrap;width:auto}main{padding:18px}.form,.stats{grid-template-columns:1fr 1fr}.cal .d{min-height:70px}}
+@media (max-width:520px){.form{grid-template-columns:1fr}.cal{gap:3px}.cal .d button{font-size:.68rem}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><img src="../assets/knc-mark.png" alt="">김앤조 관리자</div>
+    <button data-p="dash">대시보드</button>
+    <button data-p="popup" aria-current="page">팝업</button>
+    <button data-p="sched">진료 일정·휴진</button>
+    <button data-p="posts">게시물·자료 올리기</button>
+    <button data-p="book">예약 신청</button>
+    <small>설정</small>
+    <button data-p="dash">의료진</button>
+    <button data-p="dash">페이지 문구</button>
+    <button data-p="dash">검색 설정</button>
+  </aside>
+  <main>
+    <div class="bar"><h1 id="ttl">팝업</h1><span class="mock">목업 화면입니다. 버튼을 눌러도 저장되지 않습니다.</span></div>
+
+    <div class="panel" id="p-dash" hidden>
+      <div class="stats"><div class="stat"><span>이번 주 방문자</span><b>-</b></div><div class="stat"><span>예약 신청</span><b>-</b></div><div class="stat"><span>전화 버튼</span><b>-</b></div><div class="stat"><span>새 게시물</span><b>-</b></div></div>
+      <div class="card" style="margin-top:20px"><h2>오픈 후 GA4와 연결해 숫자가 채워집니다</h2><p style="margin:0;color:var(--muted)">의료진, 페이지 문구, 검색 설정 메뉴도 같은 방식으로 입력 칸을 고치고 저장하면 홈페이지에 바로 반영됩니다.</p></div>
+    </div>
+
+    <div class="panel" id="p-popup">
+      <div class="card">
+        <div class="bar" style="margin-bottom:10px"><h2 style="margin:0">등록된 팝업</h2><button class="btn btn-p">새 팝업 등록</button></div>
+        <table>
+          <thead><tr><th>이미지</th><th>제목</th><th>노출 기간</th><th>화면</th><th>상태</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><img class="thumb" src="../assets/popup-2027.webp" alt=""></td><td>진료 요일 변경 안내 (2027년 1월)</td><td>2026-12-15 ~ 2027-01-31</td><td>PC · 모바일</td><td class="on">노출 중</td><td><button class="btn btn-l">수정</button></td></tr>
+            <tr><td><img class="thumb" src="../assets/news-shoulder.webp" alt=""></td><td>어깨 질환 진료 기준 기사</td><td>2026-12-01 ~ 2026-12-31</td><td>PC</td><td class="on">노출 중</td><td><button class="btn btn-l">수정</button></td></tr>
+            <tr><td><img class="thumb" src="../assets/news-tumor.webp" alt=""></td><td>골종양 수술 진료 기사</td><td>2026-11-01 ~ 2026-11-30</td><td>PC · 모바일</td><td class="off">기간 끝남</td><td><button class="btn btn-l">수정</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>팝업 수정</h2>
+        <div class="form">
+          <label class="full">제목 (환자에게는 보이지 않음)<input value="진료 요일 변경 안내 (2027년 1월)"></label>
+          <label>노출 시작<input type="date" value="2026-12-15"></label>
+          <label>노출 종료<input type="date" value="2027-01-31"></label>
+          <div class="full drop">이미지를 끌어다 놓거나 눌러서 고르세요 (권장 900×900, JPG·PNG)</div>
+          <label class="full">이미지 설명 (시각장애인용 대체 문구)<textarea rows="2">2027년 1월부터 김재윤 원장 목요일 진료·수요일 휴진, 조환성 원장 수요일 진료·목요일 휴진</textarea></label>
+          <label>누르면 이동할 주소 (선택)<input placeholder="예: /doctors"></label>
+          <label>순서<select><option>1</option><option>2</option><option>3</option></select></label>
+          <div class="full checks"><label><input type="checkbox" checked> PC에 표시</label><label><input type="checkbox" checked> 모바일에 표시</label><label><input type="checkbox" checked> '오늘 하루 보지 않기' 버튼</label></div>
+          <div class="full" style="display:flex;gap:8px;justify-content:flex-end"><button class="btn btn-l">미리보기</button><button class="btn btn-p">저장</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-sched" hidden>
+      <div class="card">
+        <div class="bar" style="margin-bottom:12px"><h2 style="margin:0">2027년 1월 휴진 달력</h2><div><button class="btn btn-l">이전 달</button> <button class="btn btn-l">다음 달</button></div></div>
+        <div class="cal" id="cal"></div>
+        <p class="legend">원장 이름을 누르면 그날 휴진(빨간색)으로 바뀝니다. 저장하면 홈페이지 진료 일정표, 오늘 진료 표시, 구조화 데이터에 함께 반영됩니다. 요일별 기본 일정(수술일, 토요일 격주)은 아래에서 정합니다.</p>
+      </div>
+      <div class="card"><h2>요일별 기본 일정</h2>
+        <table><thead><tr><th>원장</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead>
+        <tbody><tr><td>김재윤</td><td>진료</td><td>진료</td><td>수술</td><td>진료</td><td>진료</td><td>격주</td></tr><tr><td>조환성</td><td>진료</td><td>진료</td><td>진료</td><td>수술</td><td>진료</td><td>격주</td></tr></tbody></table>
+      </div>
+    </div>
+
+    <div class="panel" id="p-posts" hidden>
+      <div class="card"><h2>새 글 쓰기</h2>
+        <div class="form">
+          <label>게시판<select><option>원장 칼럼 (증상별 정보)</option><option>치료 사례</option><option>논문·학회</option><option>언론·홍보물</option><option>공지사항</option></select></label>
+          <label>관련 진료과<select><option>어깨</option><option>무릎</option><option>팔꿈치·손</option><option>척추</option><option>골·연부조직 종양</option></select></label>
+          <label class="full">제목<input placeholder="예: 내연골종(Enchondroma)의 증상"></label>
+          <label class="full">본문<textarea rows="6" placeholder="사진과 표를 넣을 수 있는 편집기가 들어갑니다"></textarea></label>
+          <div class="full drop">논문·홍보물 PDF나 이미지를 끌어다 놓으세요</div>
+          <label>작성 원장<select><option>김재윤</option><option>조환성</option></select></label>
+          <label>공개<select><option>바로 공개</option><option>예약 공개</option><option>임시 저장</option></select></label>
+          <div class="full" style="display:flex;gap:8px;justify-content:flex-end"><button class="btn btn-l">임시 저장</button><button class="btn btn-p">올리기</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-book" hidden>
+      <div class="card"><h2>예약 신청</h2>
+        <table><thead><tr><th>신청일</th><th>이름</th><th>원장</th><th>희망일</th><th>부위</th><th>상태</th></tr></thead>
+        <tbody><tr><td colspan="6" style="color:var(--muted);text-align:center;padding:28px">오픈 후 홈페이지 예약 신청이 여기에 쌓입니다. 이름과 연락처는 일부 가려서 보여 주고, 확인 전화 후 '확정'으로 바꿉니다.</td></tr></tbody></table>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+const names = {dash:"대시보드",popup:"팝업",sched:"진료 일정·휴진",posts:"게시물·자료 올리기",book:"예약 신청"};
+document.querySelectorAll("aside button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("aside button").forEach(x=>x.removeAttribute("aria-current"));
+  b.setAttribute("aria-current","page");
+  document.querySelectorAll(".panel").forEach(p=>p.hidden = p.id !== "p-"+b.dataset.p);
+  document.getElementById("ttl").textContent = names[b.dataset.p];
+}));
+// 2027년 1월 달력 (1일 = 금요일)
+const cal = document.getElementById("cal");
+const hd = ["일","월","화","수","목","금","토"];
+let h = hd.map(x=>`<div class="h">${x}</div>`).join("");
+for (let i=0;i<5;i++) h += `<div class="d blank"></div>`;
+for (let d=1; d<=31; d++){
+  const w = (5 + d - 1) % 7;
+  if (w===0 || d===1) { h += `<div class="d sun"><b>${d}</b>${d===1?'신정 휴진':'휴진'}</div>`; continue; }
+  let btns = "";
+  if (w!==3) btns += `<button data-off="false">김재윤</button>`;
+  if (w!==4) btns += `<button data-off="false">조환성</button>`;
+  h += `<div class="d"><b>${d}</b>${btns}</div>`;
+}
+cal.innerHTML = h;
+cal.addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; b.dataset.off = b.dataset.off!=="true"; });
+</script>
+</body>
+</html>
