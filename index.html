@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>김앤조서울정형외과 홈페이지 리뉴얼 기획·디자인 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="assets/knc-mark.png">
+<style>
+:root{--ink:#1A2430;--muted:#5B6773;--line:#DCE3E9;--bg:#F5F7F9;--navy:#30517C;--teal:#5D989E}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);line-height:1.7;word-break:keep-all;background:#fff}
+a{color:var(--navy)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);padding:40px 0 32px}
+header .top{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.9rem}
+header img{width:30px}
+h1{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.3;margin:14px 0 10px;letter-spacing:-.02em}
+h2{font-size:1.5rem;margin:0 0 16px;letter-spacing:-.02em}
+h3{margin:0 0 6px;font-size:1.15rem}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.lead{color:var(--muted);max-width:46em;margin:0}
+.drafts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.draft{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.draft .sw{height:120px;display:grid;grid-template-columns:repeat(5,1fr)}
+.draft .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.draft .tagline{color:var(--muted);font-size:.95rem;margin:0}
+.draft dl{margin:6px 0 0;font-size:.875rem;display:grid;grid-template-columns:64px 1fr;gap:4px 10px}
+.draft dt{color:var(--muted)}
+.draft dd{margin:0}
+.draft .go{margin-top:auto;padding-top:12px;display:flex;gap:8px}
+.draft .go a{flex:1;text-align:center;padding:11px;border-radius:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
+.letter{font-size:2.6rem;font-weight:800;line-height:1;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--bg);font-weight:700}
+.tbl{overflow-x:auto}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+ul.clean{margin:0;padding-left:20px}
+ul.clean li{margin:4px 0}
+.note{background:var(--bg);border-left:3px solid var(--teal);padding:14px 18px;font-size:.95rem;margin-top:16px}
+.tree{font-size:.95rem;columns:3;column-gap:28px}
+.tree div{break-inside:avoid;margin-bottom:16px}
+.tree b{display:block;color:var(--navy)}
+.tree span{display:block;color:#36414C}
+footer{padding:40px 0 60px;color:var(--muted);font-size:.875rem}
+@media (max-width:860px){.drafts,.cols{grid-template-columns:1fr}.tree{columns:2}}
+@media (max-width:520px){.tree{columns:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><img src="assets/knc-mark.png" alt="">김앤조서울정형외과 × 수멕스 · 기획안 v0.1 · 2026-12-23</div>
+    <h1>김앤조서울정형외과 홈페이지 리뉴얼<br>기획과 디자인 시안 3안</h1>
+    <p class="lead">현재 홈페이지와 네이버 플레이스, 블로그를 살펴보고, 분당서울대학교병원 홈페이지의 진료 안내 구조를 참고해 만들었습니다. 세 시안은 같은 실제 정보(의료진, 진료시간, 진료과, 게시글)를 각기 다른 방식으로 보여 줍니다. 마음에 드는 시안을 고르거나 섞어서 말씀해 주시면 그 방향으로 상세 디자인을 진행합니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+<section>
+  <h2>디자인 시안</h2>
+  <div class="drafts">
+    <article class="draft">
+      <div class="sw"><i style="background:#1F3A5F"></i><i style="background:#30517C"></i><i style="background:#5D989E"></i><i style="background:#EEF3F6"></i><i style="background:#fff"></i></div>
+      <div class="body">
+        <span class="letter">A</span>
+        <h3>대학병원 진료 체계형</h3>
+        <p class="tagline">분당서울대학교병원처럼 첫 화면에 예약, 진료일정표, 의료진, 오시는 길을 바로 꺼내 놓습니다. 처음 오는 환자와 보호자가 길을 잃지 않는 구조입니다.</p>
+        <dl><dt>강점</dt><dd>신뢰감, 정보 찾기 쉬움, 어르신 이용</dd><dt>글꼴</dt><dd>마루부리(제목) + 프리텐다드(본문)</dd><dt>색</dt><dd>로고의 남색과 청록</dd></dl>
+        <div class="go"><a href="a/">시안 A 보기</a></div>
+      </div>
+    </article>
+    <article class="draft">
+      <div class="sw"><i style="background:#15212D"></i><i style="background:#30517C"></i><i style="background:#4E8E95"></i><i style="background:#F3F8FB"></i><i style="background:#fff"></i></div>
+      <div class="body">
+        <span class="letter">B</span>
+        <h3>두 원장 중심형</h3>
+        <p class="tagline">병원 이름의 김과 조가 두 원장의 성이라는 점을 첫 화면에 크게 씁니다. 원장별 전문 분야, 진료 요일, 약력을 나란히 보여 줘 원하는 원장님을 바로 고르게 합니다.</p>
+        <dl><dt>강점</dt><dd>병원 이름이 기억에 남음, 의료진 신뢰</dd><dt>글꼴</dt><dd>SUIT 한 가지</dd><dt>색</dt><dd>먹색 + 청록, 사진 배경색 그대로</dd></dl>
+        <div class="go"><a href="b/">시안 B 보기</a></div>
+      </div>
+    </article>
+    <article class="draft">
+      <div class="sw"><i style="background:#273F5F"></i><i style="background:#1D555B"></i><i style="background:#A8701A"></i><i style="background:#EDF3F3"></i><i style="background:#fff"></i></div>
+      <div class="body">
+        <span class="letter">C</span>
+        <h3>증상 찾기형 (AEO 중심)</h3>
+        <p class="tagline">"어디가 불편해서 오셨어요?"로 시작합니다. 부위를 고르면 흔한 질환, 진료 원장, 자주 묻는 질문이 바로 나옵니다. 검색엔진과 AI 답변에 인용되기 좋은 질문·답변 구조입니다.</p>
+        <dl><dt>강점</dt><dd>검색 유입, AI 답변 인용, 모바일</dd><dt>글꼴</dt><dd>IBM Plex Sans KR</dd><dt>색</dt><dd>짙은 청록 + 남색, 상태 표시는 황토색</dd></dl>
+        <div class="go"><a href="c/">시안 C 보기</a></div>
+      </div>
+    </article>
+  </div>
+  <p class="note">세 시안 모두 PC, 태블릿, 모바일 화면에 맞춰 바뀝니다. 공지 팝업(2027년 1월 진료요일 변경 이미지), 예약 신청 창, 오늘 진료 중인지 알려 주는 표시가 실제로 동작합니다. 예약은 시안이라 전송되지 않습니다. 관리자 화면은 <a href="admin/">관리자 화면 목업</a>에서 볼 수 있습니다.</p>
+</section>
+
+<section>
+  <h2>지금 홈페이지에서 고칠 점</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>항목</th><th>현재</th><th>새 홈페이지</th></tr></thead>
+    <tbody>
+      <tr><td>구조</td><td>카페24 쇼핑몰 스킨. 메뉴 7개 중 5개가 메인 화면 안 위치 이동</td><td>진료과·질환·원장마다 독립 페이지 (검색에 각각 노출)</td></tr>
+      <tr><td>검색 등록</td><td>sitemap.xml에 쇼핑몰 데모 상품 주소 9개, 설명(meta description)과 네이버·구글 소유확인 없음</td><td>페이지별 제목·설명, 자동 sitemap, 네이버 서치어드바이저·구글 서치콘솔 등록</td></tr>
+      <tr><td>진료 일정</td><td>휴진·요일 변경을 이미지 팝업으로만 공지</td><td>관리자에서 달력을 눌러 원장별 휴진 입력, 홈페이지와 구조화 데이터에 자동 반영</td></tr>
+      <tr><td>예약</td><td>전화 예약만 가능</td><td>온라인 예약 신청 + 병원 확인 전화로 확정 (네이버 예약 연동은 선택)</td></tr>
+      <tr><td>콘텐츠</td><td>치료사례 43건, 골종양 글 다수가 게시판 안에 묻혀 있음</td><td>질환 페이지와 연결되는 칼럼·사례·논문 자료실</td></tr>
+      <tr><td>블로그</td><td>kimncho_seoul은 2021-08-25 이후 글 없음 (프로필에 옛 진료시간)</td><td>주 2회 발행, 글마다 홈페이지 질환 페이지로 연결</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>사이트맵</h2>
+  <div class="tree">
+    <div><b>병원 소개</b><span>인사말</span><span>병원 둘러보기</span><span>검사 장비 (X-ray, 콘빔 CT, 초음파, 골밀도)</span><span>입원 안내 (20병상)</span></div>
+    <div><b>의료진</b><span>김재윤 대표원장 상세</span><span>조환성 대표원장 상세</span><span>진료 일정표·휴진 달력</span></div>
+    <div><b>진료과</b><span>어깨: 오십견, 회전근개 파열, 석회화건염</span><span>무릎: 퇴행성 관절염, 십자인대, 반월상 연골판</span><span>팔꿈치·손: 손목터널, 방아쇠 수지, 엘보</span><span>척추: 허리·목 디스크, 거북목</span><span>골·연부조직 종양: 양성, 악성, 연부조직</span></div>
+    <div><b>진료 안내</b><span>진료시간</span><span>온라인 예약</span><span>오시는 길·주차</span><span>비급여 항목</span><span>제증명 발급</span><span>대리처방 안내</span></div>
+    <div><b>건강 정보</b><span>원장 칼럼 (증상별 정보)</span><span>치료 사례</span><span>논문·학회</span><span>언론·홍보물</span><span>자주 묻는 질문</span></div>
+    <div><b>소식</b><span>공지사항</span><span>휴진 안내</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>관리자 화면 (병원이 직접 관리)</h2>
+  <p class="lead">개발은 수멕스가 맡고, 오픈 후에는 병원 직원이 매뉴얼만 보고 고칠 수 있도록 만듭니다. 메뉴 이름과 안내문은 모두 한국어입니다.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>메뉴</th><th>할 수 있는 일</th></tr></thead>
+    <tbody>
+      <tr><td>팝업</td><td>이미지나 글로 팝업 등록, 노출 시작·종료일, 순서, PC·모바일 따로 설정, '오늘 하루 보지 않기'</td></tr>
+      <tr><td>진료 일정</td><td>요일별 기본 일정, 달력에서 원장별 휴진·수술일 클릭 입력, 공휴일 자동 표시</td></tr>
+      <tr><td>의료진</td><td>사진, 약력, 학회, 전문 분야 수정</td></tr>
+      <tr><td>게시물</td><td>칼럼, 치료 사례, 논문·학회(PDF), 언론·홍보물(이미지·PDF), 공지 작성과 파일 업로드</td></tr>
+      <tr><td>예약 신청</td><td>신청 목록, 확인·완료·취소 처리, 새 신청 알림 (메일 또는 문자 선택)</td></tr>
+      <tr><td>페이지 문구</td><td>첫 화면 문구, 진료과 설명, 진료시간, 오시는 길 문구 수정</td></tr>
+      <tr><td>검색 설정</td><td>페이지별 검색 제목·설명, 대표 이미지. sitemap과 구조화 데이터는 자동 생성</td></tr>
+      <tr><td>계정</td><td>원장·직원 계정, 권한(작성만 / 전체 관리), 변경 기록</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>검색 노출 전략 (SEO · GEO · AEO)</h2>
+  <div class="cols">
+    <div>
+      <h3>목표 키워드</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>단계</th><th>키워드</th></tr></thead>
+        <tbody>
+          <tr><td>지역</td><td>노원 정형외과, 노원구 정형외과, 상계동 정형외과, 상계역 정형외과, 노원역 정형외과, 중계동·하계동 정형외과</td></tr>
+          <tr><td>질환+지역</td><td>노원 어깨통증, 노원 오십견, 노원 회전근개파열, 상계동 무릎 정형외과, 노원 허리디스크, 노원 도수치료, 노원 체외충격파</td></tr>
+          <tr><td>전문 분야</td><td>골종양 병원, 골종양 전문의, 연부조직 종양 수술, 지방종 수술, 조환성 교수</td></tr>
+          <tr><td>방문 정보</td><td>노원 정형외과 입원, 노원 정형외과 토요일, 노원 정형외과 MRI</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">네이버·구글 자동완성으로 확인한 키워드입니다. 월 검색량은 네이버 검색광고 키워드 도구로 확인한 뒤 순서를 다시 잡겠습니다.</p>
+    </div>
+    <div>
+      <h3>방법</h3>
+      <ul class="clean">
+        <li>질환마다 한 페이지: 첫 문단에 답을 먼저 쓰고(AEO), 증상·진단·치료·자주 묻는 질문 순서</li>
+        <li>MedicalClinic, Physician, FAQPage, Article 구조화 데이터를 자동으로 붙임</li>
+        <li>원장 약력·학회·논문을 페이지에 밝혀 AI 답변이 인용할 근거를 만듦(GEO)</li>
+        <li>병원 이름·주소·전화번호를 홈페이지, 네이버 플레이스, 구글 지도에서 똑같이 맞춤</li>
+        <li>네이버 서치어드바이저·구글 서치콘솔 등록, sitemap·RSS 제출, llms.txt 제공</li>
+        <li>블로그 글은 홈페이지의 해당 질환 페이지로 연결</li>
+      </ul>
+      <p class="note">"노원 정형외과" 플레이스 상위에는 리뷰가 4천~6천 개인 병원(노원삼성, 모두탑365, 서울에이스 등)이 있습니다. 홈페이지만으로 순위를 보장할 수는 없어서, 플레이스 정비와 블로그를 함께 진행합니다. 김앤조는 교수 출신 두 원장, 수술·입원, 골·연부조직 종양 진료로 차별화합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>GA4와 주간 마케팅 보고서</h2>
+  <div class="cols">
+    <div>
+      <h3>측정할 행동 (GA4 이벤트)</h3>
+      <ul class="clean"><li>예약 신청 완료 (전환)</li><li>전화 버튼 누름 (전환)</li><li>길찾기·네이버 지도 누름</li><li>원장별 예약 버튼 누름</li><li>증상 부위 선택, 자주 묻는 질문 펼침</li><li>블로그·논문 PDF 열람</li></ul>
+      <p class="note">GA4와 구글 서치콘솔을 연결하고, 개인정보처리방침에 수집 항목을 적습니다. 예약 신청 내용(이름, 연락처, 증상)은 GA4로 보내지 않습니다.</p>
+    </div>
+    <div>
+      <h3>매주 월요일 보고서</h3>
+      <ul class="clean"><li>방문자 수, 유입 경로(네이버·구글·블로그·직접)</li><li>예약 신청과 전화 누름 수, 지난주 대비</li><li>많이 본 페이지와 검색어(서치콘솔)</li><li>목표 키워드 10개의 네이버·구글 순위</li><li>블로그 발행 글과 반응</li><li>다음 주에 할 일</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>진행 일정 (안)</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>주차</th><th>할 일</th></tr></thead>
+    <tbody>
+      <tr><td>1주</td><td>시안 선택, 병원 확인 사항 답변, 사진 촬영 여부 결정</td></tr>
+      <tr><td>2~3주</td><td>전체 페이지 상세 디자인, PC·태블릿·모바일 화면 완성</td></tr>
+      <tr><td>3~5주</td><td>관리자 화면, 예약, 진료 일정, 게시판 개발. 외부 서버 구축</td></tr>
+      <tr><td>5~6주</td><td>질환 페이지 15개와 기존 게시글 옮기기, GA4·서치콘솔 설정, 점검</td></tr>
+      <tr><td>오픈</td><td>knchospital.com 도메인 연결(가비아), 관리자 사용 교육과 매뉴얼 전달</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>병원에 확인할 것</h2>
+  <ul class="clean">
+    <li>두 원장의 세부 전공 표기 (시안에는 김재윤 원장 어깨·팔꿈치, 조환성 원장 골·연부조직 종양·무릎으로 적었습니다)</li>
+    <li>토요일 격주 진료 규칙과 2027년 1월 요일 변경 확정 여부</li>
+    <li>상계역 출구 번호(플랫폼마다 3번·4번으로 다름), 주차 조건</li>
+    <li>MRI 보유 여부, 도수치료·체외충격파를 홈페이지에 소개할지</li>
+    <li>공식 블로그: kimncho_seoul과 pacs01 중 어느 쪽을 쓸지</li>
+    <li>예약 방식: 신청 후 전화 확인 / 네이버 예약 연동</li>
+    <li>서울대학교 교표가 들어간 이미지 사용 여부, 치료 사례 사진의 의료광고 기준 검토</li>
+  </ul>
+</section>
+</main>
+<footer><div class="wrap">시안 페이지는 검색엔진에 노출되지 않도록 설정했습니다(noindex). 사진과 문구는 김앤조서울정형외과 현재 홈페이지에서 가져왔습니다.</div></footer>
+</body>
+</html>
