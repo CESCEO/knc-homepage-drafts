@@ -10,365 +10,128 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
 <link rel="icon" href="../assets/knc-mark.png">
+<link rel="stylesheet" href="../assets/snu.css">
 <style>
 :root{
-  --navy:#1F3A5F; --brand:#30517C; --teal:#5D989E; --teal-d:#3F7479;
-  --ice:#EEF3F6; --line:#D3DCE4; --ink:#18222E; --muted:#56636F; --white:#fff;
-  --serif:"MaruBuri","Noto Serif KR",serif;
-  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --wrap:1240px;
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --title-font:"MaruBuri","Noto Serif KR",serif;
+  --brand:#1F3A5F; --brand-d:#152A45; --accent:#3F7479; --focus:#5D989E;
+  --ink:#1B2430; --muted:#5F6B77; --line:#DCE3EA; --ice:#EEF4F8; --tint:#F4F8FB; --photo:#EEF3F6;
+  --visual-shade:linear-gradient(90deg,rgba(21,42,69,.9) 0%,rgba(21,42,69,.62) 50%,rgba(21,42,69,.2) 100%);
+  --tile-btn:#0F2440; --arrow:#9DB0C4; --notice:#30517C; --notice-tag:#3F7479;
+  --ftel:#2E353F; --fbg:#454F5E;
 }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--sans);color:var(--ink);font-size:1rem;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;background:var(--white)}
-img{max-width:100%;display:block}
-a{color:inherit}
-h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
-
-/* 상단 안내줄 */
-.util{background:var(--navy);color:#C9D6E3;font-size:.875rem}
-.util .wrap{display:flex;gap:24px;align-items:center;min-height:38px}
-.util a{text-decoration:none;color:#fff}
-.util .today{margin-left:auto;display:flex;gap:8px;align-items:center}
-.dot{width:8px;height:8px;border-radius:50%;background:#9AA7B4}
-[data-open="true"] .dot{background:#7FD1B9}
-
-/* 헤더 */
-header.site{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
-header.site .wrap{display:flex;align-items:center;gap:32px;min-height:84px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-.logo img{width:44px;height:auto}
-.logo b{font-size:1.25rem;letter-spacing:-.02em;color:var(--brand)}
-.logo b span{color:var(--teal)}
-.logo small{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.02em;font-weight:500}
-nav.gnb{margin-left:auto}
-nav.gnb ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-nav.gnb a{display:block;padding:10px 16px;text-decoration:none;font-weight:600;font-size:1.0625rem}
-nav.gnb a:hover{color:var(--brand)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:6px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;padding:12px 20px}
-.btn-primary{background:var(--brand);color:#fff}
-.btn-primary:hover{background:var(--navy)}
-.btn-line{border:1px solid var(--line);background:#fff;color:var(--ink)}
-.menu-btn{display:none;background:none;border:0;padding:10px;margin-left:auto}
-.menu-btn svg{width:28px;height:28px}
-
-/* 히어로 */
-.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);min-height:520px;background:var(--navy)}
-.hero-text{color:#fff;padding:72px 56px 120px max(24px,calc((100vw - var(--wrap))/2 + 24px));display:flex;flex-direction:column;justify-content:center}
-.hero-text p.kicker{color:#A9C9CC;margin:0 0 18px;font-weight:600}
-.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,3vw,2.8rem);letter-spacing:-.01em}
-.hero-text .lead{margin:22px 0 0;color:#D5DEE8;font-size:1.0625rem;max-width:30em}
-.hero-names{display:flex;gap:28px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18)}
-.hero-names div{font-size:.9rem;color:#B9C7D6}
-.hero-names b{display:block;color:#fff;font-size:1.125rem;font-family:var(--serif)}
-.hero-img{position:relative;overflow:hidden}
-.hero-img img{width:100%;height:100%;object-fit:cover}
-
-/* 빠른 메뉴 (분당서울대병원 방식) */
-.quick{position:relative;margin-top:-64px;z-index:2}
-.quick ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(16,36,60,.45)}
-.quick li+li{border-left:1px solid var(--line)}
-.quick a,.quick button{display:flex;flex-direction:column;gap:10px;padding:26px 22px;text-decoration:none;background:none;border:0;width:100%;text-align:left;font:inherit;cursor:pointer;height:100%}
-.quick a:hover,.quick button:hover{background:var(--ice)}
-.quick svg{width:30px;height:30px;color:var(--brand)}
-.quick b{font-size:1.0625rem}
-.quick span{font-size:.875rem;color:var(--muted);line-height:1.45}
-
-section{padding:96px 0}
-.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:40px}
-.sec-head h2{font-family:var(--serif);font-size:clamp(1.6rem,2.4vw,2.2rem);color:var(--navy)}
-.sec-head p{margin:10px 0 0;color:var(--muted)}
-.more{font-weight:600;color:var(--brand);text-decoration:none;white-space:nowrap}
-.more:hover{text-decoration:underline}
-
-/* 진료과 */
-.clinics{border-top:2px solid var(--navy)}
-.clinic{display:grid;grid-template-columns:220px 1fr 1.1fr auto;gap:32px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
-.clinic h3{font-family:var(--serif);font-size:1.5rem;color:var(--navy)}
-.clinic p{margin:0;color:var(--muted)}
-.clinic ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.clinic li{background:var(--ice);padding:6px 12px;border-radius:4px;font-size:.9375rem}
-.clinic .who{font-size:.875rem;color:var(--teal-d);font-weight:600;white-space:nowrap}
-.clinic.tumor{background:linear-gradient(90deg,var(--ice),transparent 70%)}
-.clinic.tumor h3::after{content:"수술·입원 진료";display:block;font-family:var(--sans);font-size:.8rem;color:var(--teal-d);font-weight:700;margin-top:4px}
-
-/* 의료진 */
-.doctors-sec{background:var(--ice)}
-.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.doc{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:200px 1fr}
-.doc img{width:100%;height:100%;object-fit:cover;object-position:top;background:#F4F7FA}
-.doc-body{padding:28px 28px 24px}
-.doc-body h3{font-family:var(--serif);font-size:1.6rem;color:var(--navy)}
-.doc-body h3 small{font-family:var(--sans);font-size:.95rem;color:var(--muted);font-weight:500;margin-left:6px}
-.doc-body .focus{margin:6px 0 14px;color:var(--teal-d);font-weight:700}
-.doc-body ul{margin:0;padding-left:18px;color:#36424E;font-size:.9375rem}
-.doc-body .acts{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
-.sched-wrap{margin-top:28px;background:#fff;border:1px solid var(--line);overflow-x:auto}
-table.sched{width:100%;border-collapse:collapse;min-width:620px;text-align:center}
-table.sched th,table.sched td{padding:16px 10px;border-bottom:1px solid var(--line)}
-table.sched thead th{background:var(--navy);color:#fff;font-weight:600}
-table.sched tbody th{text-align:left;padding-left:24px;white-space:nowrap;position:sticky;left:0;background:#fff}
-table.sched tbody th span{color:var(--muted);font-weight:400;font-size:.875rem}
-table.sched td[data-v="o"]{color:var(--brand);font-weight:700}
-table.sched td[data-v="s"]{color:#8A96A2}
-table.sched td[data-v="a"]{color:var(--teal-d);font-weight:600}
-.sched-note{padding:14px 24px;margin:0;font-size:.875rem;color:var(--muted)}
-
-/* 건강정보 */
-.info-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
-.tabs{display:flex;gap:0;border-bottom:2px solid var(--navy)}
-.tabs button{font:inherit;font-weight:700;background:none;border:0;padding:12px 22px;cursor:pointer;color:var(--muted)}
-.tabs button[aria-selected="true"]{background:var(--navy);color:#fff}
-.post-list{list-style:none;margin:0;padding:0}
-.post-list li{display:flex;gap:16px;justify-content:space-between;border-bottom:1px solid var(--line);padding:16px 4px}
-.post-list a{text-decoration:none;font-weight:500}
-.post-list a:hover{color:var(--brand);text-decoration:underline}
-.post-list time{color:var(--muted);font-size:.875rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.news{border:1px solid var(--line)}
-.news img{aspect-ratio:3/2;object-fit:cover;width:100%;height:auto}
-.news div{padding:20px 22px}
-.news b{display:block;font-size:1.0625rem;margin-bottom:6px}
-.news p{margin:0;color:var(--muted);font-size:.9375rem}
-
-/* 둘러보기 */
-.tour{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:12px}
-.tour figure{margin:0;position:relative;overflow:hidden;background:var(--ice)}
-.tour figure:first-child{grid-row:span 2}
-.tour img{width:100%;height:100%;object-fit:cover}
-.tour figcaption{position:absolute;left:0;bottom:0;background:rgba(31,58,95,.88);color:#fff;font-size:.875rem;padding:6px 12px}
-
-/* 진료안내 */
-.visit{background:var(--navy);color:#fff}
-.visit .sec-head h2{color:#fff}
-.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.hours{width:100%;border-collapse:collapse}
-.hours th,.hours td{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.16);text-align:left}
-.hours td{text-align:right;font-variant-numeric:tabular-nums;font-size:1.125rem;font-weight:600}
-.visit .tel{font-family:var(--serif);font-size:2rem;margin:28px 0 6px;display:block;text-decoration:none}
-.visit dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:14px 16px}
-.visit dt{color:#A9C9CC;font-weight:600}
-.visit dd{margin:0;color:#E4EAF1}
-.visit .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-
-footer{background:#121F30;color:#93A1B0;font-size:.875rem;padding:40px 0 100px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-footer b{color:#fff}
-
-/* 모바일 하단 고정 */
-.mbar{display:none}
-
-/* 다이얼로그 */
-dialog{border:0;padding:0;border-radius:10px;max-width:min(560px,calc(100vw - 32px));box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
-dialog::backdrop{background:rgba(12,24,40,.55)}
-html:has(dialog:modal){overflow:hidden}
-dialog::backdrop{overscroll-behavior:contain}
-.pop img{width:100%;height:auto}
-.pop form{display:flex;border-top:1px solid var(--line)}
-.pop button{flex:1;padding:14px;border:0;background:#fff;font:inherit;cursor:pointer}
-.pop button+button{border-left:1px solid var(--line);font-weight:700}
-.book{width:560px}
-.book header{padding:22px 26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.book h1{font-size:1.25rem;font-family:var(--serif);color:var(--navy)}
-.book form{padding:22px 26px;display:grid;gap:16px}
-.field{display:grid;gap:6px}
-.field label,.field legend{font-weight:600;font-size:.9375rem}
-.field input,.field select,.field textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:6px;width:100%;background:#fff}
-.field input:user-invalid{border-color:#C0392B}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-fieldset{border:0;padding:0;margin:0}
-.radios{display:flex;gap:16px}
-.agree{font-size:.875rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
-.book .acts{display:flex;gap:8px;justify-content:flex-end}
-.book-done{padding:40px 26px;text-align:center}
-.x{background:none;border:0;font-size:1.6rem;line-height:1;cursor:pointer;padding:4px 8px}
-.drawer{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(320px,86vw);border-radius:0}
-.drawer nav a{display:block;padding:16px 24px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:1.0625rem}
-
-/* 태블릿 */
-@media (max-width:1080px){
-  nav.gnb,.hdr-book{display:none}
-  .menu-btn{display:block}
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero-text{padding:56px 24px 110px}
-  .hero-img{height:340px;order:-1}
-  .quick ul{grid-template-columns:repeat(3,1fr)}
-  .quick li:nth-child(4){border-left:0}
-  .quick li:nth-child(n+4){border-top:1px solid var(--line)}
-  .clinic{grid-template-columns:160px 1fr;gap:12px 24px}
-  .clinic ul{grid-column:2}
-  .clinic .who{grid-column:2}
-  .doc-grid,.info-grid,.visit-grid{grid-template-columns:1fr}
-}
-/* 모바일 */
-@media (max-width:640px){
-  body{font-size:.9688rem}
-  .util .wrap>a:not(.keep){display:none}
-  .util a,.util .today{white-space:nowrap}
-  .util .today>span:nth-child(n+3){display:none}
-  header.site .wrap{min-height:64px}
-  .logo img{width:36px}
-  .logo b{font-size:1.0625rem}
-  section{padding:64px 0}
-  .hero-img{height:240px}
-  .hero-text{padding:40px 24px 96px}
-  .hero-names{gap:20px}
-  .quick{margin-top:-56px}
-  .quick ul{grid-template-columns:repeat(2,1fr)}
-  .quick li{border-left:0!important;border-top:1px solid var(--line)}
-  .quick li:nth-child(-n+2){border-top:0}
-  .quick li:nth-child(even){border-left:1px solid var(--line)!important}
-  .quick a,.quick button{padding:18px 16px}
-  .quick span{display:none}
-  .clinic{grid-template-columns:1fr}
-  .clinic ul,.clinic .who{grid-column:auto}
-  .doc{grid-template-columns:120px 1fr}
-  .doc-body{padding:20px 18px}
-  .doc-body ul{display:none}
-  .tour{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}
-  .tour figure:first-child{grid-column:span 2;grid-row:auto}
-  .row2{grid-template-columns:1fr}
-  .sec-head{flex-direction:column;align-items:start}
-  .mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-  .mbar a,.mbar button{padding:12px 0;text-align:center;font:inherit;font-weight:700;font-size:.9375rem;text-decoration:none;background:none;border:0;color:var(--navy)}
-  .mbar button{background:var(--brand);color:#fff}
-}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.visual{background-image:url(../assets/hall.webp)}
 </style>
-<script src="../assets/data.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MedicalClinic","@id":"https://knchospital.com/#clinic","name":"김앤조서울정형외과","alternateName":"Kim & Cho Seoul Orthopedics","url":"https://knchospital.com/","telephone":"+82-2-6933-7080","faxNumber":"+82-2-6933-7188","medicalSpecialty":"Orthopedic","address":{"@type":"PostalAddress","streetAddress":"노원로26길 181 청자빌딩 2~5층","addressLocality":"노원구","addressRegion":"서울특별시","postalCode":"01698","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:30"}],"employee":[{"@type":"Physician","name":"김재윤","jobTitle":"대표원장"},{"@type":"Physician","name":"조환성","jobTitle":"대표원장"}]}
+{"@context":"https://schema.org","@type":"MedicalClinic","name":"김앤조서울정형외과","alternateName":"Kim & Cho Seoul Orthopedics","medicalSpecialty":"Orthopedic","telephone":"+82-2-6933-7080","address":{"@type":"PostalAddress","streetAddress":"노원로26길 181 청자빌딩 2~5층","addressLocality":"노원구","addressRegion":"서울특별시","postalCode":"01698","addressCountry":"KR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"12:30"}]}
 </script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 
-<div class="util" data-status>
-  <div class="wrap">
-    <a class="keep" href="tel:02-6933-7080">대표전화 02-6933-7080</a>
-    <a href="#visit">오시는 길</a>
-    <a href="https://blog.naver.com/kimncho_seoul" target="_blank" rel="noopener">네이버 블로그</a>
-    <div class="today"><span class="dot" aria-hidden="true"></span><span data-status-text>진료 시간 확인 중</span><span aria-hidden="true">·</span><span>오늘 진료 <b data-today-doctors></b></span></div>
-  </div>
-</div>
-
-<header class="site">
-  <div class="wrap">
-    <a class="logo" href="./"><img src="../assets/knc-mark.png" alt="" width="44" height="39"><span><b>김앤조 <span>서울정형외과</span></b><small>KIM &amp; CHO SEOUL ORTHOPEDICS</small></span></a>
-    <nav class="gnb" aria-label="주 메뉴">
-      <ul>
-        <li><a href="#about">병원 소개</a></li>
-        <li><a href="#doctors">의료진</a></li>
-        <li><a href="#clinics">진료과</a></li>
-        <li><a href="#visit">진료 안내</a></li>
-        <li><a href="#info">건강 정보</a></li>
-      </ul>
-    </nav>
-    <button class="btn btn-primary hdr-book" data-book>진료 예약</button>
-    <button class="menu-btn" data-menu-open aria-expanded="false" aria-controls="drawer" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<header class="hd">
+  <div class="hw">
+    <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer" data-i="menu">전체메뉴</button>
+    <a class="logo" href="./" aria-label="김앤조서울정형외과 홈"><img src="../assets/knc-mark.png" alt="" width="212" height="188"><span><b>김앤조서울정형외과</b><small>KIM &amp; CHO SEOUL ORTHOPEDICS</small></span></a>
+    <div class="search">
+      <form role="search" data-search><label class="sr" for="q-top">통합검색</label><input id="q-top" type="search" placeholder="예) 오십견, 김재윤 원장, 주차" autocomplete="off"><button aria-label="검색" data-i="search"></button></form>
+    </div>
+    <div class="hd-right">
+      <nav class="util" aria-label="바로가기"><a href="#visit">오시는 길</a><a href="#info">비급여 안내</a><a href="https://blog.naver.com/kimncho_seoul">네이버 블로그</a><a href="https://www.instagram.com/kim.n.cho.seoul.orthopedics/">인스타그램</a></nav>
+      <a class="hd-tel" href="tel:02-6933-7080" data-i="phone"><small>대표전화</small> 02-6933-7080</a>
+    </div>
+    <a class="call-m" href="tel:02-6933-7080" aria-label="전화 걸기 02-6933-7080" data-i="phone"></a>
   </div>
 </header>
 
 <main id="main">
-  <div class="hero" id="about">
-    <div class="hero-text">
-      <p class="kicker">노원구 상계동 정형외과</p>
-      <h1>대학병원 교수의 진료를<br>집 가까운 곳에서</h1>
-      <p class="lead">분당서울대학교병원과 중앙대학교병원에서 정형외과 교수로 일한 두 원장이 직접 진료합니다. 오래 기다리지 않고, 대학병원과 같은 기준으로 진단하고 치료합니다.</p>
-      <div class="hero-names">
-        <div><b>김재윤 대표원장</b>어깨·팔꿈치, 스포츠 손상</div>
-        <div><b>조환성 대표원장</b>골·연부조직 종양, 무릎</div>
-      </div>
-    </div>
-    <div class="hero-img"><img src="../assets/surgery-c.webp" alt="수술실에서 수술하는 원장" width="1080" height="720" fetchpriority="high"></div>
-  </div>
-
-  <div class="wrap quick">
-    <ul>
-      <li><button data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><b>진료 예약</b><span>원하는 원장님과 날짜로 신청</span></button></li>
-      <li><a href="#doctors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h2M8 16h2M13 13h3M13 16h3"/></svg><b>진료 일정표</b><span>요일별 원장님 진료 일정</span></a></li>
-      <li><a href="#doctors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>의료진 소개</b><span>약력과 학회 활동</span></a></li>
-      <li><a href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>진료시간·오시는 길</b><span>평일 18시, 토요일 12시 30분까지</span></a></li>
-      <li><a href="#info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg><b>비급여·제증명</b><span>비용과 발급 안내</span></a></li>
-      <li><a href="#info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H8l-4 4z"/><path d="M9 10h6"/></svg><b>증상별 정보</b><span>원장님이 쓴 질환 설명</span></a></li>
-    </ul>
-  </div>
-
-  <section id="clinics">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><h2>진료과</h2><p>아픈 곳을 고르면 질환 설명과 진료 원장님을 볼 수 있습니다.</p></div>
-      </div>
-      <div class="clinics" id="clinic-list"></div>
+  <section class="visual" aria-labelledby="v-title">
+    <div class="cw">
+      <p class="eng">Kim &amp; Cho Seoul Orthopedics</p>
+      <h1 id="v-title">대학병원 교수의 진료를<br>집 가까운 곳에서</h1>
+      <p class="lead">분당서울대학교병원과 중앙대학교병원에서 정형외과 교수로 일한 두 원장이 직접 진료합니다.</p>
+      <p class="status" data-status><b data-status-text>진료 상태 확인 중</b><span data-status-sub></span></p>
     </div>
   </section>
 
-  <section class="doctors-sec" id="doctors">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><h2>의료진과 진료 일정</h2><p>두 원장 모두 서울대학교 의과대학을 졸업하고 대학병원 정형외과 교수로 일했습니다.</p></div>
+  <section class="quick cw" aria-label="빠른 메뉴">
+    <div class="tiles">
+      <div class="tile" style="--bg:#1F3A5F">
+        <h2>첫 방문 예약상담</h2>
+        <form data-first><label class="sr" for="first-tel">연락받을 휴대폰 번호</label><span class="in" data-i="phone"><input id="first-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010 - 0000 - 0000"></span><button>신청</button></form>
       </div>
-      <div class="doc-grid" id="doc-grid"></div>
-      <div class="sched-wrap">
-        <table class="sched" data-schedule><caption class="skip">요일별 진료 일정</caption></table>
-        <p class="sched-note" id="sched-note"></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="info">
-    <div class="wrap">
-      <div class="sec-head"><div><h2>건강 정보와 병원 소식</h2></div><a class="more" href="#info">전체 보기</a></div>
-      <div class="info-grid">
-        <div>
-          <div class="tabs" role="tablist" aria-label="게시판">
-            <button role="tab" aria-selected="true" data-tab="치료사례">치료 사례</button>
-            <button role="tab" aria-selected="false" data-tab="증상별정보">증상별 정보</button>
-            <button role="tab" aria-selected="false" data-tab="공지">공지</button>
-          </div>
-          <ul class="post-list" id="post-list" role="tabpanel"></ul>
+      <a class="tile light" style="--bg:#F3F5F7" href="tel:02-6933-7080"><h2>예약 확인·변경</h2><p>전화로 예약 내용을 확인합니다</p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></a>
+      <div class="tile light" style="--bg:#EAF2F8;--tile-btn:#1F3A5F">
+        <h2>의료진/<br>진료과 찾기</h2>
+        <div class="search" style="max-width:none">
+          <form data-search><label class="sr" for="q-tile">의료진, 진료과 검색</label><span class="in" data-i="search"><input id="q-tile" type="search" placeholder="의료진, 질환명 입력" autocomplete="off"></span><button>찾기</button></form>
         </div>
-        <article class="news">
-          <img src="../assets/news-80th.webp" alt="서울대학교 의과대학 정형외과학교실 80년사에 실린 조환성 원장 소개 지면" width="1080" height="720" loading="lazy">
-          <div><b>서울대 정형외과학교실 80년사에 조환성 원장 소개</b><p>병원 소식, 논문, 언론 보도는 관리자 화면에서 직접 올립니다.</p></div>
-        </article>
+      </div>
+      <button class="tile" style="--bg:#3F7479" type="button" data-book><h2>온라인 예약</h2><p>원하는 원장과 날짜를 고르세요</p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h3M13.5 14h3M7.5 17.5h3"/></svg></button>
+      <a class="tile" style="--bg:#A07C2C" href="#info"><h2>비급여 진료비</h2><p>항목별 비용을 미리 확인하세요</p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 6L12 9l2.5 5L16 8M7.5 11h9"/></svg></a>
+      <a class="tile" style="--bg:#4F8A90" href="#schedule"><h2>외래진료일정표</h2><p>원장별 진료 요일 확인</p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></a>
+      <a class="tile" style="--bg:#30517C" href="#info"><h2>증명서 발급</h2><p>진단서·소견서 발급 안내</p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></a>
+      <div class="tile light" style="--bg:#F3F5F7" data-status><h2>오늘 진료</h2><p class="today" data-status-text>확인 중</p><p>진료 원장: <span data-today-doctors></span></p><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg></div>
+    </div>
+    <nav class="addm" aria-label="진료 안내">
+      <a href="#visit"><span class="ic" data-i="clock"></span><span>진료시간 안내<small>평일 09:00~18:00 · 토 ~12:30</small></span></a>
+      <a href="#clinics"><span class="ic" data-i="bed"></span><span>입원 안내<small>입원실 20병상 운영</small></span></a>
+      <a href="#clinics"><span class="ic" data-i="shield"></span><span>산재 지정 의료기관<small>산재 진료 접수 안내</small></span></a>
+      <a href="#clinics"><span class="ic" data-i="scan"></span><span>검사 장비<small>콘빔 CT · 초음파 · 골밀도</small></span></a>
+    </nav>
+  </section>
+
+  <section class="sec tint" id="clinics" aria-labelledby="c-title" style="margin-top:64px">
+    <div class="cw">
+      <div class="sec-h"><h2 id="c-title">진료과·클리닉</h2><p>부위별 진료과와 검사 장비를 확인하세요.</p></div>
+      <div class="centers">
+        <div class="c-track" tabindex="0" aria-label="진료과 목록"></div>
+        <button class="c-arrow prev" type="button" aria-label="이전 묶음" data-i="left"></button>
+        <button class="c-arrow next" type="button" aria-label="다음 묶음" data-i="right"></button>
+        <div class="c-nav"></div>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head"><div><h2>병원 둘러보기</h2><p>2층부터 5층까지 진료, 영상검사, 물리치료, 입원실을 갖추고 있습니다.</p></div></div>
-      <div class="tour">
-        <figure><img src="../assets/hall.webp" alt="밝은 입원 병동 복도" loading="lazy" width="1448" height="968"><figcaption>입원 병동</figcaption></figure>
-        <figure><img src="../assets/waiting.webp" alt="밝은 대기 공간" loading="lazy" width="749" height="499"><figcaption>대기실</figcaption></figure>
-        <figure><img src="../assets/imaging.webp" alt="CT와 엑스레이 검사실" loading="lazy" width="1080" height="720"><figcaption>영상검사실</figcaption></figure>
-        <figure><img src="../assets/rehab.webp" alt="물리치료실 치료 베드" loading="lazy" width="749" height="499"><figcaption>물리치료실</figcaption></figure>
-        <figure><img src="../assets/room.webp" alt="1인 입원실" loading="lazy" width="749" height="499"><figcaption>입원실</figcaption></figure>
+  <section class="sec" id="doctors" aria-labelledby="d-title">
+    <div class="cw">
+      <div class="sec-h"><h2 id="d-title">의료진</h2><p>두 대표원장의 진료 분야와 외래 요일입니다. 색칠된 요일에 외래 진료를 합니다.</p></div>
+      <div class="docs" id="docs"></div>
+    </div>
+  </section>
+
+  <section class="sec tint" id="info" aria-labelledby="h-title">
+    <div class="cw">
+      <div class="sec-h"><h2 id="h-title">건강정보</h2><p>질환 정보, 치료 사례, 병원 소식을 전합니다.</p></div>
+      <div class="health" id="health"></div>
+      <a class="more" href="#info"><i aria-hidden="true">+</i>더 불러오기</a>
+
+      <div class="board">
+        <section class="box" aria-labelledby="n-title"><div class="box-bar"><h3 id="n-title" style="font-size:13px">공지사항</h3><a href="#info" aria-label="공지사항 전체 보기">+</a></div><ul class="notice" id="notice"></ul></section>
+        <section class="box" id="schedule" aria-labelledby="s-title"><div class="box-bar"><h3 id="s-title" style="font-size:13px">외래진료일정표</h3><a href="#doctors" aria-label="의료진 보기">+</a></div>
+          <div class="sched-wrap"><table class="sched" data-schedule><caption class="sr">원장별 요일 진료 일정</caption></table></div>
+          <p class="sched-note" data-sched-note></p>
+          <div class="hours" data-hours></div>
+        </section>
       </div>
     </div>
   </section>
 
-  <section class="visit" id="visit">
-    <div class="wrap">
-      <div class="sec-head"><div><h2>진료시간과 오시는 길</h2></div></div>
-      <div class="visit-grid">
-        <div>
-          <table class="hours"><caption class="skip">진료시간</caption><tbody id="hours"></tbody></table>
-          <a class="tel" href="tel:02-6933-7080">02-6933-7080</a>
-          <p style="margin:0;color:#B9C7D6">전화 예약과 상담은 진료시간에 받습니다.</p>
-        </div>
-        <div>
+  <section class="sec" id="visit" aria-labelledby="w-title">
+    <div class="cw">
+      <div class="sec-h"><h2 id="w-title">오시는 길</h2><p>4호선 상계역에서 걸어서 약 5분 거리입니다.</p></div>
+      <div class="visit">
+        <img src="../assets/building.webp" alt="김앤조서울정형외과가 있는 청자빌딩 외관" width="497" height="669" loading="lazy">
+        <div class="visit-b">
           <dl>
-            <dt>주소</dt><dd>서울특별시 노원구 노원로26길 181 청자빌딩 2~5층 (상계동)</dd>
-            <dt>지하철</dt><dd>4호선 상계역에서 걸어서 약 5분 (약 340m)</dd>
+            <dt>주소</dt><dd>서울특별시 노원구 노원로26길 181 (상계동) 청자빌딩 2~5층</dd>
+            <dt>전화</dt><dd><a href="tel:02-6933-7080">02-6933-7080</a> · 팩스 02-6933-7188</dd>
+            <dt>지하철</dt><dd>4호선 상계역에서 약 340m</dd>
             <dt>주차</dt><dd>건물 주차장 무료 이용</dd>
-            <dt>시설</dt><dd>X-ray, 콘빔 CT, 초음파, 골밀도 검사, 물리치료실, 입원실 20병상</dd>
-            <dt>팩스</dt><dd>02-6933-7188</dd>
+            <dt>진료시간</dt><dd>평일 09:00~18:00 · 토요일 09:00~12:30<br>점심시간 13:00~14:00 · 일요일·공휴일 휴진</dd>
           </dl>
-          <p style="margin-top:28px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-line" href="http://naver.me/FHYfzFKO" target="_blank" rel="noopener">네이버 지도에서 보기</a><button class="btn btn-primary" data-book>진료 예약</button></p>
+          <div class="doc-acts"><a class="b fill" href="http://naver.me/FHYfzFKO" data-i="pin">네이버 지도</a><a class="b" href="tel:02-6933-7080" data-i="phone">전화 문의</a></div>
         </div>
       </div>
     </div>
@@ -376,18 +139,25 @@ fieldset{border:0;padding:0;margin:0}
 </main>
 
 <footer>
-  <div class="wrap">
-    <div><b>김앤조서울정형외과</b> · 대표 김재윤, 조환성 · 사업자등록번호 391-99-01118</div>
-    <div>01698 서울특별시 노원구 노원로26길 181 청자빌딩 2~5층 · TEL 02-6933-7080</div>
-    <div><a href="#">개인정보처리방침</a> · <a href="#">비급여 안내</a> · <a href="../admin/">관리자</a></div>
+  <div class="f-tel"><a href="tel:02-6933-7080"><span class="ph" data-i="phone"></span>대표전화 : 02-6933-7080</a></div>
+  <div class="ft">
+    <div class="cw">
+      <nav class="f-links" aria-label="정책"><a href="#">개인정보처리방침</a><a href="#">이용약관</a><a href="#info">비급여 진료비</a><a href="#visit">오시는 길</a><a href="../admin/">관리자</a></nav>
+      <div class="f-sns"><a class="blog" href="https://blog.naver.com/kimncho_seoul" aria-label="네이버 블로그">b</a><a class="insta" href="https://www.instagram.com/kim.n.cho.seoul.orthopedics/" aria-label="인스타그램" data-i="insta"></a><a class="map" href="http://naver.me/FHYfzFKO" aria-label="네이버 지도" data-i="pin"></a></div>
+      <address>김앤조서울정형외과 · 대표 김재윤, 조환성 · 사업자등록번호 391-99-01118<br>(01698) 서울특별시 노원구 노원로26길 181 (상계동) 청자빌딩 2~5층 · TEL 02-6933-7080 · FAX 02-6933-7188</address>
+      <p class="copy">Copyright © 김앤조서울정형외과. All Rights Reserved. · 디자인 시안 A</p>
+    </div>
   </div>
 </footer>
 
-<nav class="mbar" aria-label="빠른 연결">
-  <a href="tel:02-6933-7080">전화</a>
-  <a href="#visit">오시는 길</a>
-  <button data-book>예약</button>
+<nav class="qbar" aria-label="퀵 메뉴">
+  <a href="#visit" style="--q:#4A5563" data-i="pin">오시는 길</a>
+  <a href="#schedule" style="--q:#5B6676" data-i="clock">진료일정</a>
+  <a href="https://blog.naver.com/kimncho_seoul" style="--q:#03C75A"><b style="font-size:18px;line-height:1">b</b>블로그</a>
+  <a href="https://www.instagram.com/kim.n.cho.seoul.orthopedics/" style="--q:#D6336C" data-i="insta">인스타그램</a>
+  <button type="button" style="--q:#2E353F" data-top data-i="up">맨 위로</button>
 </nav>
+<nav class="mbar" aria-label="모바일 빠른 메뉴"><a href="tel:02-6933-7080" data-i="phone">전화</a><button class="on" type="button" data-book data-i="cal">진료 예약</button><a href="#visit" data-i="pin">오시는 길</a></nav>
 
 <dialog class="pop" id="notice-popup" aria-label="병원 공지">
   <img src="../assets/popup-2027.webp" alt="진료 요일 변경 안내: 2027년 1월부터 김재윤 원장 목요일 진료·수요일 휴진, 조환성 원장 수요일 진료·목요일 휴진" width="450" height="450">
@@ -408,32 +178,54 @@ fieldset{border:0;padding:0;margin:0}
     <fieldset class="field"><legend>희망 시간</legend><div class="radios"><label><input type="radio" name="time" value="am" checked> 오전</label><label><input type="radio" name="time" value="pm"> 오후</label></div></fieldset>
     <div class="field"><label for="bk-memo">불편한 곳 (선택)</label><textarea id="bk-memo" name="memo" rows="3" placeholder="예: 오른쪽 어깨가 밤에 아픕니다"></textarea></div>
     <label class="agree"><input type="checkbox" required> 예약 확인 연락을 위해 이름과 연락처를 수집하는 데 동의합니다.</label>
-    <div class="acts"><button class="btn btn-line" type="submit" value="cancel" formmethod="dialog" formnovalidate>취소</button><button class="btn btn-primary" type="submit">예약 신청</button></div>
+    <div class="acts"><button class="b" type="submit" value="cancel" formmethod="dialog" formnovalidate>취소</button><button class="b fill" type="submit">예약 신청</button></div>
   </form>
-  <div class="book-done" hidden><h2 style="font-family:var(--serif);color:var(--navy)">예약 신청을 받았습니다</h2><p>병원에서 확인 전화를 드리면 예약이 확정됩니다.<br><small>(시안 화면이라 실제로 전송되지 않습니다)</small></p><form method="dialog"><button class="btn btn-primary">확인</button></form></div>
+  <div class="book-done" hidden><h2 style="color:var(--brand)">예약 신청을 받았습니다</h2><p>병원에서 확인 전화를 드리면 예약이 확정됩니다.<br><small>(시안 화면이라 실제로 전송되지 않습니다)</small></p><form method="dialog"><button class="b fill">확인</button></form></div>
 </dialog>
 
-<dialog class="drawer" id="drawer" aria-label="전체 메뉴" closedby="any">
-  <div style="display:flex;justify-content:flex-end;padding:8px"><form method="dialog"><button class="x" aria-label="메뉴 닫기">×</button></form></div>
-  <nav><a href="#about">병원 소개</a><a href="#doctors">의료진·진료 일정</a><a href="#clinics">진료과</a><a href="#visit">진료시간·오시는 길</a><a href="#info">건강 정보</a><a href="tel:02-6933-7080">전화 02-6933-7080</a></nav>
+<dialog class="mega" id="drawer" aria-labelledby="mega-title" closedby="any">
+  <div class="mega-h"><b id="mega-title">전체메뉴</b><form method="dialog"><button class="x" aria-label="메뉴 닫기">×</button></form></div>
+  <nav>
+    <section><h2>병원 소개</h2><ul><li><a href="#doctors">인사말</a></li><li><a href="#doctors">의료진</a></li><li><a href="#clinics">병원 둘러보기</a></li><li><a href="#visit">오시는 길</a></li></ul></section>
+    <section><h2>진료과</h2><ul><li><a href="#clinics">어깨</a></li><li><a href="#clinics">무릎</a></li><li><a href="#clinics">팔꿈치·손</a></li><li><a href="#clinics">척추</a></li><li><a href="#clinics">골·연부조직 종양</a></li></ul></section>
+    <section><h2>진료 안내</h2><ul><li><a href="#visit">진료시간</a></li><li><a href="#schedule">외래진료일정표</a></li><li><a href="#booking" data-book>진료 예약</a></li><li><a href="#clinics">입원 안내</a></li><li><a href="#info">비급여 진료비</a></li></ul></section>
+    <section><h2>건강 정보</h2><ul><li><a href="#info">건강 칼럼</a></li><li><a href="#info">치료 사례</a></li><li><a href="#info">자주 묻는 질문</a></li></ul></section>
+    <section><h2>병원 소식</h2><ul><li><a href="#info">공지사항</a></li><li><a href="#info">증명서 발급</a></li><li><a href="https://blog.naver.com/kimncho_seoul">네이버 블로그</a></li><li><a href="https://www.instagram.com/kim.n.cho.seoul.orthopedics/">인스타그램</a></li></ul></section>
+  </nav>
 </dialog>
 
+<script src="../assets/data.js"></script>
 <script>
-(function(){
-  const K = window.KNC;
-  const who = { shoulder:"김재윤 원장", hand:"김재윤 원장", tumor:"조환성 원장", knee:"두 원장 모두", spine:"두 원장 모두" };
-  document.getElementById("clinic-list").innerHTML = K.clinics.map(c =>
-    `<div class="clinic ${c.id==='tumor'?'tumor':''}"><h3>${c.name}</h3><p>${c.lead}</p><ul>${c.items.map(i=>`<li>${i}</li>`).join("")}</ul><span class="who">${who[c.id]}</span></div>`).join("");
-  document.getElementById("doc-grid").innerHTML = K.doctors.map(d =>
-    `<article class="doc"><img src="../assets/${d.photo}" alt="${d.name} ${d.role}" width="411" height="521" loading="lazy"><div class="doc-body"><h3>${d.name}<small>${d.role}</small></h3><p class="focus">${d.focusLine}</p><ul>${d.career.map(c=>`<li>${c}</li>`).join("")}</ul><div class="acts"><button class="btn btn-primary" data-book="${d.id}">${d.name} 원장 예약</button><a class="btn btn-line" href="#doctors">약력 전체</a></div></div></article>`).join("");
-  document.getElementById("sched-note").textContent = K.schedule.note;
-  document.getElementById("hours").innerHTML = K.hours.map(h=>`<tr><th scope="row">${h.day}</th><td>${h.time}</td></tr>`).join("");
-  const list = document.getElementById("post-list");
-  function show(type){ list.innerHTML = K.posts.filter(p=>p.type===type).map(p=>`<li><a href="#info">${p.title}</a><time datetime="${p.date}">${p.date.replaceAll('-','.')}</time></li>`).join(""); }
-  document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected", x===b)); show(b.dataset.tab);}));
-  show("치료사례");
-})();
+window.KNC_PAGE = {
+  centers: [
+    [
+      { name: "어깨 클리닉", sub: "오십견 · 회전근개 파열", icon: "shoulder" },
+      { name: "무릎 클리닉", sub: "관절염 · 연골판 손상", icon: "knee" },
+      { name: "팔꿈치·손 클리닉", sub: "손목터널 · 방아쇠 수지", icon: "hand" },
+      { name: "척추 클리닉", sub: "허리·목 디스크", icon: "spine" },
+      { name: "골·연부조직 종양", sub: "양성·악성 종양", icon: "bone" },
+      { name: "스포츠 손상", sub: "인대 · 힘줄 손상", icon: "run" },
+      { name: "골절·외상", sub: "골절 치료", icon: "fracture" },
+      { name: "압박골절", sub: "척추성형술", icon: "spine" },
+      { name: "산재 진료", sub: "산재 지정 의료기관", icon: "work" },
+      { name: "입원 치료", sub: "입원실 20병상", icon: "ward" }
+    ],
+    [
+      { name: "콘빔 CT", sub: "입체 영상 검사", icon: "scan" },
+      { name: "일반 X-ray", sub: "영상 검사", icon: "xray" },
+      { name: "초음파 검사", sub: "근골격 초음파", icon: "sono" },
+      { name: "골밀도 검사", sub: "골다공증 확인", icon: "density" },
+      { name: "물리치료실", sub: "재활 · 물리치료", icon: "rehab" }
+    ]
+  ],
+  health: [
+    { title: "건강 칼럼", type: "증상별정보", img: "imaging.webp", color: "#1F3A5F" },
+    { title: "치료 사례", type: "치료사례", img: "surgery-a.webp", color: "#3F7479" },
+    { title: "병원 소식", type: "공지", img: "popup-2027.webp", color: "#A07C2C", extra: [{ title: "2027년 1월부터 원장별 진료 요일이 바뀝니다", date: "" }] }
+  ]
+};
 </script>
+<script src="../assets/snu.js"></script>
 <script src="../assets/common.js"></script>
 </body>
 </html>
