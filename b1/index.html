@@ -211,6 +211,7 @@ fieldset{border:0;margin:0;padding:0}
 </script>
 </head>
 <body>
+<!-- 예약 버튼은 모두 네이버 예약으로 연결 (assets/common.js의 NAVER_BOOKING). 지금 주소 https://naver.me/FHYfzFKO 는 네이버 지도 링크를 임시로 넣은 것. 실제 네이버 예약 URL은 병원 확인 후 교체. 예약 확인·알림 문자는 네이버 예약이 보냄. -->
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="site">
   <div class="wrap">
@@ -219,7 +220,7 @@ fieldset{border:0;margin:0;padding:0}
       <a href="#doctors">의료진</a><a href="#parts">진료 부위</a><a href="#journal">기록</a><a href="#space">공간</a><a href="#visit">오시는 길</a>
     </nav>
     <a class="hdr-tel" href="tel:02-6933-7080">02-6933-7080</a>
-    <button class="btn btn-ink hdr-book" data-book>예약하기</button>
+    <button class="btn btn-ink hdr-book" data-book>네이버 예약</button>
     <button class="menu-btn" data-menu-open aria-expanded="false" aria-controls="drawer" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </header>
@@ -310,7 +311,7 @@ fieldset{border:0;margin:0;padding:0}
         <h2 class="h2">오시는 길</h2>
         <p class="addr">노원구 노원로26길 181<br>청자빌딩 2~5층</p>
         <ul class="facts"><li>4호선 상계역에서 걸어서 약 5분</li><li>건물 주차장 무료 이용</li><li>전화 02-6933-7080 · 팩스 02-6933-7188</li></ul>
-        <div class="acts"><button class="btn btn-ink" data-book>예약하기</button><a class="btn btn-ghost" href="http://naver.me/FHYfzFKO" target="_blank" rel="noopener">네이버 지도</a></div>
+        <div class="acts"><button class="btn btn-ink" data-book>네이버 예약</button><a class="btn btn-ghost" href="http://naver.me/FHYfzFKO" target="_blank" rel="noopener">네이버 지도</a></div>
       </div>
     </div>
   </section>
@@ -318,32 +319,11 @@ fieldset{border:0;margin:0;padding:0}
 
 <footer><div class="wrap"><span>김앤조서울정형외과 · 대표 김재윤, 조환성 · 사업자등록번호 391-99-01118</span><span><a href="#">개인정보처리방침</a> · <a href="#">비급여 안내</a> · <a href="../admin/">관리자</a></span></div></footer>
 
-<div class="mbar"><a href="tel:02-6933-7080">전화하기</a><button data-book>예약하기</button></div>
+<div class="mbar"><a href="tel:02-6933-7080">전화하기</a><button data-book>네이버 예약</button></div>
 
 <dialog class="pop" id="notice-popup" aria-label="병원 공지">
   <img src="../assets/popup-2027.webp" alt="진료 요일 변경 안내: 2027년 1월부터 김재윤 원장 목요일 진료·수요일 휴진, 조환성 원장 수요일 진료·목요일 휴진" width="450" height="450">
   <form method="dialog"><button value="today">오늘 하루 보지 않기</button><button value="close" autofocus>닫기</button></form>
-</dialog>
-
-<dialog class="book" id="booking" aria-labelledby="book-title" closedby="none">
-  <header><h1 id="book-title">예약하기</h1><form method="dialog"><button class="x" aria-label="닫기">×</button></form></header>
-  <form novalidate>
-    <fieldset class="field"><legend>어느 원장님께 진료받으시겠어요?</legend>
-      <div class="who-pick"><label><input type="radio" name="doctor" value="kim">김재윤</label><label><input type="radio" name="doctor" value="cho">조환성</label><label><input type="radio" name="doctor" value="" checked>상관없음</label></div>
-    </fieldset>
-    <div class="row2">
-      <div class="field"><label for="b-name">이름</label><input id="b-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="b-tel">휴대폰 번호</label><input id="b-tel" type="tel" name="tel" autocomplete="tel" inputmode="tel" required pattern="01[0-9]-?[0-9]{3,4}-?[0-9]{4}" placeholder="010-0000-0000"></div>
-    </div>
-    <div class="row2">
-      <div class="field"><label for="b-date">희망 날짜</label><input id="b-date" type="date" name="date" required></div>
-      <div class="field"><label for="b-time">시간대</label><select id="b-time" name="time"><option>오전</option><option>오후</option></select></div>
-    </div>
-    <div class="field"><label for="b-memo">불편한 곳 (선택)</label><textarea id="b-memo" rows="3" name="memo"></textarea></div>
-    <label class="agree"><input type="checkbox" required> 예약 확인 연락을 위해 이름과 연락처를 수집하는 데 동의합니다.</label>
-    <div class="acts"><button class="btn btn-ghost" type="submit" value="cancel" formmethod="dialog" formnovalidate>취소</button><button class="btn btn-ink" type="submit">예약 신청</button></div>
-  </form>
-  <div class="book-done" hidden><h2 style="font-weight:800">예약 신청을 받았습니다</h2><p style="margin:10px 0 20px">병원에서 확인 전화를 드리면 예약이 확정됩니다.<br><small>(시안 화면이라 실제로 전송되지 않습니다)</small></p><form method="dialog"><button class="btn btn-ink">확인</button></form></div>
 </dialog>
 
 <dialog class="drawer" id="drawer" aria-label="전체 메뉴" closedby="any">
@@ -367,7 +347,7 @@ fieldset{border:0;margin:0;padding:0}
         <p class="desc">${desc[d.id]}</p>
         <div class="week" aria-label="${d.name} 원장 요일별 진료">${S.days.map((day,i)=>{const v=S.doctors[d.id][i];return `<div data-v="${v}">${day}<small>${lbl[v]}</small></div>`}).join("")}</div>
         <p class="week-note">2027년 1월부터 적용되는 일정입니다. 토요일은 격주로 진료합니다.</p>
-        <button class="btn btn-ink" data-book="${d.id}">${d.name} 원장님께 예약</button>
+        <button class="btn btn-ink" data-book="${d.id}">${d.name} 원장님 네이버 예약</button>
       </div>
       <div>
         <ol class="timeline">${d.career.map(c=>`<li>${c}</li>`).join("")}</ol>
@@ -380,7 +360,7 @@ fieldset{border:0;margin:0;padding:0}
   document.getElementById("cases").innerHTML = K.posts.filter(p=>p.type!=="공지").slice(0,6).map(p=>`<a href="#journal"><span>${p.type}</span><h4>${p.title}</h4><time datetime="${p.date}">${p.date.replaceAll('-','.')}</time></a>`).join("");
   document.getElementById("hours").innerHTML = K.hours.map(h=>`<li><span>${h.day}</span><b>${h.time}</b></li>`).join("");
   // B안은 원장 선택을 라디오로 받음
-  document.querySelectorAll("[data-book]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.book||"";const r=document.querySelector(`#booking input[name=doctor][value="${v}"]`); if(r) r.checked=true;}));
+  /* 예약 버튼은 common.js가 네이버 예약으로 연결 */
 })();
 </script>
 <script src="../assets/common.js"></script>
