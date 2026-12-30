@@ -243,6 +243,7 @@ fieldset{border:0;padding:0;margin:0}
 </script>
 </head>
 <body>
+<!-- 예약 버튼은 모두 네이버 예약으로 연결 (assets/common.js의 NAVER_BOOKING). 지금 주소 https://naver.me/FHYfzFKO 는 네이버 지도 링크를 임시로 넣은 것. 실제 네이버 예약 URL은 병원 확인 후 교체. 예약 확인·알림 문자는 네이버 예약이 보냄. -->
 <a class="skip" href="#main">본문 바로가기</a>
 
 <div class="util" data-status>
@@ -266,7 +267,7 @@ fieldset{border:0;padding:0;margin:0}
         <li><a href="#info">건강 정보</a></li>
       </ul>
     </nav>
-    <button class="btn btn-primary hdr-book" data-book>진료 예약</button>
+    <button class="btn btn-primary hdr-book" data-book>네이버 예약</button>
     <button class="menu-btn" data-menu-open aria-expanded="false" aria-controls="drawer" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
@@ -287,7 +288,7 @@ fieldset{border:0;padding:0;margin:0}
 
   <div class="wrap quick">
     <ul>
-      <li><button data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><b>진료 예약</b><span>원하는 원장님과 날짜로 신청</span></button></li>
+      <li><button data-book><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><b>네이버 예약</b><span>네이버에서 원장님과 날짜 선택</span></button></li>
       <li><a href="#doctors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h2M8 16h2M13 13h3M13 16h3"/></svg><b>진료 일정표</b><span>요일별 원장님 진료 일정</span></a></li>
       <li><a href="#doctors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><b>의료진 소개</b><span>약력과 학회 활동</span></a></li>
       <li><a href="#visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><b>진료시간·오시는 길</b><span>평일 18시, 토요일 12시 30분까지</span></a></li>
@@ -368,7 +369,7 @@ fieldset{border:0;padding:0;margin:0}
             <dt>시설</dt><dd>X-ray, 콘빔 CT, 초음파, 골밀도 검사, 물리치료실, 입원실 20병상</dd>
             <dt>팩스</dt><dd>02-6933-7188</dd>
           </dl>
-          <p style="margin-top:28px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-line" href="http://naver.me/FHYfzFKO" target="_blank" rel="noopener">네이버 지도에서 보기</a><button class="btn btn-primary" data-book>진료 예약</button></p>
+          <p style="margin-top:28px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-line" href="http://naver.me/FHYfzFKO" target="_blank" rel="noopener">네이버 지도에서 보기</a><button class="btn btn-primary" data-book>네이버 예약</button></p>
         </div>
       </div>
     </div>
@@ -386,31 +387,12 @@ fieldset{border:0;padding:0;margin:0}
 <nav class="mbar" aria-label="빠른 연결">
   <a href="tel:02-6933-7080">전화</a>
   <a href="#visit">오시는 길</a>
-  <button data-book>예약</button>
+  <button data-book>네이버 예약</button>
 </nav>
 
 <dialog class="pop" id="notice-popup" aria-label="병원 공지">
   <img src="../assets/popup-2027.webp" alt="진료 요일 변경 안내: 2027년 1월부터 김재윤 원장 목요일 진료·수요일 휴진, 조환성 원장 수요일 진료·목요일 휴진" width="450" height="450">
   <form method="dialog"><button value="today">오늘 하루 보지 않기</button><button value="close" autofocus>닫기</button></form>
-</dialog>
-
-<dialog class="book" id="booking" aria-labelledby="book-title" closedby="none">
-  <header><h1 id="book-title">진료 예약 신청</h1><form method="dialog"><button class="x" aria-label="닫기">×</button></form></header>
-  <form novalidate>
-    <div class="row2">
-      <div class="field"><label for="bk-name">이름</label><input id="bk-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="bk-tel">휴대폰 번호</label><input id="bk-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required pattern="01[0-9]-?[0-9]{3,4}-?[0-9]{4}"></div>
-    </div>
-    <div class="row2">
-      <div class="field"><label for="bk-doc">원장님</label><select id="bk-doc" name="doctor"><option value="">상관없음</option><option value="kim">김재윤 대표원장</option><option value="cho">조환성 대표원장</option></select></div>
-      <div class="field"><label for="bk-date">희망 날짜</label><input id="bk-date" type="date" name="date" required></div>
-    </div>
-    <fieldset class="field"><legend>희망 시간</legend><div class="radios"><label><input type="radio" name="time" value="am" checked> 오전</label><label><input type="radio" name="time" value="pm"> 오후</label></div></fieldset>
-    <div class="field"><label for="bk-memo">불편한 곳 (선택)</label><textarea id="bk-memo" name="memo" rows="3" placeholder="예: 오른쪽 어깨가 밤에 아픕니다"></textarea></div>
-    <label class="agree"><input type="checkbox" required> 예약 확인 연락을 위해 이름과 연락처를 수집하는 데 동의합니다.</label>
-    <div class="acts"><button class="btn btn-line" type="submit" value="cancel" formmethod="dialog" formnovalidate>취소</button><button class="btn btn-primary" type="submit">예약 신청</button></div>
-  </form>
-  <div class="book-done" hidden><h2 style="font-family:var(--serif);color:var(--navy)">예약 신청을 받았습니다</h2><p>병원에서 확인 전화를 드리면 예약이 확정됩니다.<br><small>(시안 화면이라 실제로 전송되지 않습니다)</small></p><form method="dialog"><button class="btn btn-primary">확인</button></form></div>
 </dialog>
 
 <dialog class="drawer" id="drawer" aria-label="전체 메뉴" closedby="any">
@@ -425,7 +407,7 @@ fieldset{border:0;padding:0;margin:0}
   document.getElementById("clinic-list").innerHTML = K.clinics.map(c =>
     `<div class="clinic ${c.id==='tumor'?'tumor':''}"><h3>${c.name}</h3><p>${c.lead}</p><ul>${c.items.map(i=>`<li>${i}</li>`).join("")}</ul><span class="who">${who[c.id]}</span></div>`).join("");
   document.getElementById("doc-grid").innerHTML = K.doctors.map(d =>
-    `<article class="doc"><img src="../assets/${d.photo}" alt="${d.name} ${d.role}" width="411" height="521" loading="lazy"><div class="doc-body"><h3>${d.name}<small>${d.role}</small></h3><p class="focus">${d.focusLine}</p><ul>${d.career.map(c=>`<li>${c}</li>`).join("")}</ul><div class="acts"><button class="btn btn-primary" data-book="${d.id}">${d.name} 원장 예약</button><a class="btn btn-line" href="#doctors">약력 전체</a></div></div></article>`).join("");
+    `<article class="doc"><img src="../assets/${d.photo}" alt="${d.name} ${d.role}" width="411" height="521" loading="lazy"><div class="doc-body"><h3>${d.name}<small>${d.role}</small></h3><p class="focus">${d.focusLine}</p><ul>${d.career.map(c=>`<li>${c}</li>`).join("")}</ul><div class="acts"><button class="btn btn-primary" data-book="${d.id}">${d.name} 원장 네이버 예약</button><a class="btn btn-line" href="#doctors">약력 전체</a></div></div></article>`).join("");
   document.getElementById("sched-note").textContent = K.schedule.note;
   document.getElementById("hours").innerHTML = K.hours.map(h=>`<tr><th scope="row">${h.day}</th><td>${h.time}</td></tr>`).join("");
   const list = document.getElementById("post-list");
