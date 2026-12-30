@@ -53,7 +53,7 @@
         <h3>${d.name}<small>${d.role}</small></h3>
         <p>${esc(d.career[3])}<br>${esc(d.career[4])}</p>
         <div class="doc-days" aria-label="외래 진료 요일">${K.schedule.doctors[d.id].map((v, i) => `<span data-v="${v}" title="${days[i]} ${({ o: "진료", s: "수술일", a: "격주 진료" })[v]}">${days[i]}</span>`).join("")}</div>
-        <div class="doc-acts"><button class="b fill" type="button" data-book="${d.id}">진료 예약</button><a class="b" href="#doctors">약력 보기</a></div>
+        <div class="doc-acts"><button class="b fill" type="button" data-book="${d.id}">네이버 예약</button><a class="b" href="#doctors">약력 보기</a></div>
       </div>
     </article>`).join("");
 
@@ -128,7 +128,7 @@
     document.addEventListener("click", e => { if (!form.parentElement.contains(e.target)) box.hidden = true; });
   });
 
-  /* 첫 방문 예약상담: 입력한 번호를 예약 창으로 넘긴다 */
+  /* 첫 방문 예약상담 폼: 네이버 예약 연결로 바뀌어 지금은 쓰지 않음 (폼이 없으면 아무 일도 안 함) */
   $$("[data-first]").forEach(form => form.addEventListener("submit", e => {
     e.preventDefault();
     const v = $("input", form).value;

@@ -61,28 +61,24 @@
     });
   }
 
-  /* 예약 다이얼로그 */
-  const book = $("#booking");
-  if (book) {
-    $$("[data-book]").forEach(b => b.addEventListener("click", () => {
-      const doc = b.dataset.book;
-      const sel = book.querySelector("select[name=doctor]");
-      if (sel && doc) sel.value = doc;
-      book.querySelector(".book-done")?.setAttribute("hidden", "");
-      book.querySelector("form").hidden = false;
-      book.showModal();
-    }));
-    const form = book.querySelector("form");
-    const dateInput = form.querySelector("input[type=date]");
-    if (dateInput) dateInput.min = nowKST().toISOString().slice(0, 10);
-    form.addEventListener("submit", e => {
-      if (e.submitter && e.submitter.value === "cancel") return;
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      form.hidden = true;
-      book.querySelector(".book-done").removeAttribute("hidden");
-    });
-  }
+  /* 예약: 홈페이지 자체 예약 폼 대신 네이버 예약으로 연결 (2026-12-30 결정).
+     예약 확인·알림 문자는 네이버 예약이 처리한다.
+     TODO: 아래 주소는 네이버 지도(플레이스) 링크를 임시로 넣은 것. 실제 네이버 예약 주소는 병원 확인 후 교체. */
+  const NAVER_BOOKING = (K && K.naverBooking) || "https://naver.me/FHYfzFKO";
+  window.KNC_NAVER_BOOKING = NAVER_BOOKING;
+  const bookSel = "[data-book], [data-part-book], a[href='#booking']";
+  const asLink = a => { a.href = NAVER_BOOKING; a.target = "_blank"; a.rel = "noopener"; };
+  $$("a").filter(a => a.matches(bookSel)).forEach(asLink);
+  new MutationObserver(() => $$("a").filter(a => a.matches(bookSel) && a.href !== NAVER_BOOKING).forEach(asLink))
+    .observe(document.body, { childList: true, subtree: true });
+  document.addEventListener("click", e => {
+    const t = e.target.closest(bookSel);
+    if (!t) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    window.open(NAVER_BOOKING, "_blank", "noopener");
+  }, true);
+  $("#booking")?.remove();
 
   /* 모바일 메뉴 */
   const drawer = $("#drawer");
