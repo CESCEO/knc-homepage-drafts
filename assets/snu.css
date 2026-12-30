@@ -322,3 +322,22 @@ dialog::backdrop{background:rgba(10,20,30,.55)}
   .h-card img{width:104px;height:78px;aspect-ratio:4/3;border-radius:4px}
   .h-card b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 }
+
+/* 261230d: 모바일 진료과 겹침 수정 (화살표·아이콘) */
+@media (max-width:860px){
+  .centers .c-arrow{display:none}
+  .c-item{min-height:0;padding:16px 14px}
+  .c-item svg{position:static;display:block;font-size:30px;margin:0 0 8px}
+}
+
+/* 261230d: 모바일 진료 안내 박스 한 줄 정리, 로고 영문 줄바꿈 방지 */
+.addm a,.addm small{word-break:keep-all}
+.logo small{white-space:nowrap}
+@media (max-width:560px){
+  .addm{grid-template-columns:1fr}
+  .addm a{padding:14px 18px;gap:14px;font-size:15px}
+  .addm a+a{border-left:0;border-top:1px solid var(--line)}
+  .addm .ic{width:38px;height:38px;font-size:18px}
+  .addm small{font-size:12.5px;margin-top:2px}
+  .logo small{letter-spacing:.04em;font-size:8.5px}
+}
