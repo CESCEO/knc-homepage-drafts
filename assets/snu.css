@@ -314,3 +314,11 @@ dialog::backdrop{background:rgba(10,20,30,.55)}
 
 
 .board>*,.docs>*,.visit>*,.health>*,.tiles>*{min-width:0}
+
+/* 261230: 건강정보 썸네일 높이 고정 해제 (모바일 빈칸 수정) */
+.h-card img{height:auto}
+@media (max-width:860px){
+  .h-card{grid-template-columns:1fr 104px;align-items:center;padding:12px 14px}
+  .h-card img{width:104px;height:78px;aspect-ratio:4/3;border-radius:4px}
+  .h-card b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
