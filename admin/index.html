@@ -8,161 +8,564 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" href="../assets/knc-mark.png">
 <style>
-:root{--ink:#1B2530;--muted:#5D6975;--line:#DEE4EA;--bg:#F4F6F8;--navy:#30517C;--teal:#5D989E;--red:#B83A3A}
+:root{--ink:#1B2530;--muted:#5D6975;--line:#DEE4EA;--bg:#F4F6F8;--navy:#30517C;--teal:#5D989E;--red:#B83A3A;--ok:#1E7A55;--warn:#9A6A08}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;font-size:.95rem;line-height:1.6}
-.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
-aside{background:#1E2B3A;color:#C8D3DE;padding:20px 0}
-aside .brand{display:flex;gap:10px;align-items:center;padding:0 20px 20px;color:#fff;font-weight:700}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+aside{background:#1E2B3A;color:#C8D3DE;padding:20px 0;position:sticky;top:0;height:100vh;overflow:auto}
+aside .brand{display:flex;gap:10px;align-items:center;padding:0 20px 18px;color:#fff;font-weight:700}
 aside .brand img{width:28px}
-aside button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:11px 20px;cursor:pointer}
-aside button[aria-current="page"]{background:rgba(255,255,255,.08);color:#fff;font-weight:700;box-shadow:inset 3px 0 var(--teal)}
-aside small{display:block;padding:16px 20px 6px;color:#7F8D9B;font-size:.75rem}
-main{padding:28px 32px}
-.bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px;flex-wrap:wrap}
+aside nav button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:10px 20px;cursor:pointer;min-height:42px}
+aside nav button:hover{background:rgba(255,255,255,.05)}
+aside nav button[aria-current="page"]{background:rgba(255,255,255,.09);color:#fff;font-weight:700;box-shadow:inset 3px 0 var(--teal)}
+aside small{display:block;padding:14px 20px 4px;color:#7F8D9B;font-size:.75rem}
+.cnt{background:var(--red);color:#fff;border-radius:10px;font-size:.72rem;padding:0 7px;font-weight:700}
+.topsel{display:none}
+main{padding:26px 32px 60px;min-width:0}
+.bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px;flex-wrap:wrap}
 h1{margin:0;font-size:1.4rem}
-.mock{background:#FFF4D6;border:1px solid #EBD38D;color:#6B5310;padding:8px 14px;border-radius:8px;font-size:.85rem}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:20px}
-.card h2{margin:0 0 14px;font-size:1.1rem}
-.btn{border:0;border-radius:7px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
-.btn-p{background:var(--navy);color:#fff}
-.btn-l{background:#fff;border:1px solid var(--line)}
+.mock{background:#FFF4D6;border:1px solid #EBD38D;color:#6B5310;padding:7px 13px;border-radius:8px;font-size:.84rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:18px;min-width:0}
+.card h2{margin:0 0 12px;font-size:1.08rem}
+.card h2 small{font-weight:500;color:var(--muted);font-size:.82rem;margin-left:6px}
+.note{color:var(--muted);font-size:.86rem;margin:6px 0 0}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.kpi b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums;line-height:1.3}
+.kpi span{color:var(--muted);font-size:.85rem}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:.76rem;font-weight:700;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.tag.ok{background:#E5F3EC;color:var(--ok);border-color:#C3E2D2}.tag.warn{background:#FFF4D6;color:var(--warn);border-color:#EBD38D}.tag.bad{background:#FBE9E9;color:var(--red);border-color:#F0C9C9}.tag.ex{background:#EEF2F8;color:var(--navy);border-color:#D3DDEB}
+.btn{border:0;border-radius:7px;padding:9px 15px;font:inherit;font-weight:600;cursor:pointer;min-height:40px}
+.btn-p{background:var(--navy);color:#fff}.btn-l{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn-d{background:#fff;border:1px solid #F0C9C9;color:var(--red)}
+.btn-s{padding:5px 10px;min-height:32px;font-size:.85rem}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[contenteditable]:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
-th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-thead th{background:var(--bg);font-size:.85rem;color:var(--muted)}
-.thumb{width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
-.on{color:#1E7A55;font-weight:700}.off{color:var(--muted)}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.form label{display:grid;gap:5px;font-weight:600;font-size:.9rem}
-.form input,.form select,.form textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:7px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{background:var(--bg);font-size:.84rem;color:var(--muted);white-space:nowrap}
+.thumb{width:54px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.on{color:var(--ok);font-weight:700}.off{color:var(--muted)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form label,.fl{display:grid;gap:5px;font-weight:600;font-size:.9rem}
+input[type=text],input[type=url],input[type=date],input[type=time],input[type=datetime-local],input[type=email],select,textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);width:100%;min-width:0}
+textarea{min-height:90px;resize:vertical}
 .form .full{grid-column:1/-1}
-.drop{border:2px dashed var(--line);border-radius:10px;padding:26px;text-align:center;color:var(--muted)}
-.checks{display:flex;gap:16px;font-weight:500}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.cal .h{text-align:center;font-weight:700;color:var(--muted);font-size:.85rem;padding:4px}
-.cal .d{min-height:92px;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;font-size:.8rem;display:flex;flex-direction:column;gap:4px}
-.cal .d.sun b{color:var(--red)}
-.cal .d.blank{background:transparent;border:0}
-.cal .d button{font:inherit;font-size:.75rem;border:1px solid var(--line);background:#fff;border-radius:5px;padding:3px 4px;cursor:pointer;text-align:left}
-.cal .d button[data-off="true"]{background:#FBE9E9;border-color:#EBC0C0;color:var(--red);font-weight:700}
-.legend{font-size:.85rem;color:var(--muted);margin-top:10px}
-.panel[hidden]{display:none}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
-.stat span{color:var(--muted);font-size:.85rem}
-.stat b{display:block;font-size:1.5rem}
-@media (max-width:860px){.app{grid-template-columns:1fr}aside{display:flex;overflow-x:auto;padding:8px}aside .brand,aside small{display:none}aside button{white-space:nowrap;width:auto}main{padding:18px}.form,.stats{grid-template-columns:1fr 1fr}.cal .d{min-height:70px}}
-@media (max-width:520px){.form{grid-template-columns:1fr}.cal{gap:3px}.cal .d button{font-size:.68rem}}
+.checks{display:flex;gap:16px;flex-wrap:wrap;font-weight:500}
+.checks label{display:flex;gap:6px;align-items:center;font-weight:500}
+.len{font-weight:500;color:var(--muted);font-size:.8rem}.len.over{color:var(--red)}
+.acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;font:inherit;cursor:pointer;min-height:36px}
+.tabs button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ed-tools{display:flex;gap:4px;border:1px solid var(--line);border-bottom:0;border-radius:7px 7px 0 0;padding:6px;background:var(--bg);flex-wrap:wrap}
+.ed-tools button{border:1px solid var(--line);background:#fff;border-radius:5px;min-width:34px;min-height:32px;font:inherit;cursor:pointer}
+.editor{border:1px solid var(--line);border-radius:0 0 7px 7px;min-height:150px;padding:12px;background:#fff;font-weight:400}
+.legal{border:1px solid #EBD38D;background:#FFFBEF;border-radius:8px;padding:14px}
+.legal b{display:block;margin-bottom:6px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .h{font-size:.8rem;color:var(--muted);text-align:center}
+.cal button{min-height:64px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;text-align:left;padding:6px 8px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.cal button small{font-size:.72rem;font-weight:700}
+.cal button.closed{background:#FBE9E9;border-color:#F0C9C9}.cal button.closed small{color:var(--red)}
+.cal button.short{background:#FFF4D6;border-color:#EBD38D}.cal button.short small{color:var(--warn)}
+.cal button.hol{background:#F1F3F5;color:var(--muted)}
+.cal button.sun{color:var(--red)}
+.cal .blank{min-height:64px}
+.dayset{display:flex;gap:6px;flex-wrap:wrap}
+.dayset select{width:auto;padding:6px 8px}
+.doc{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+.doc img{width:84px;height:84px;object-fit:cover;border-radius:8px}
+.doc h3{margin:0 0 2px;font-size:1.05rem}.doc p{margin:0;color:var(--muted);font-size:.88rem}
+.faq{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.faq b{display:block}.faq p{margin:4px 0 0;color:var(--muted);font-size:.88rem}
+.order{display:flex;gap:4px;flex-wrap:wrap;align-content:start}
+.chk li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+.chk{list-style:none;margin:0;padding:0}
+.bars div{display:grid;grid-template-columns:110px minmax(0,1fr) 60px;gap:10px;align-items:center;margin:6px 0;font-size:.88rem}
+.bars i{display:block;height:12px;border-radius:6px;background:var(--teal)}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw{position:relative;display:inline-block;vertical-align:middle;width:46px;height:26px;flex:none}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:0;border-radius:13px;background:#C9D1D9;transition:.2s}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--teal)}.sw input:checked+span::after{left:23px}
+.sw input:focus-visible+span{outline:3px solid var(--navy);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1E2B3A;color:#fff;padding:10px 18px;border-radius:8px;font-size:.9rem;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+dialog{border:0;border-radius:12px;padding:0;max-width:min(520px,94vw)}
+dialog::backdrop{background:rgba(20,30,40,.55)}
+.pv{padding:18px}.pv img{width:100%;border-radius:8px;display:block}
+.pv .pvb{display:flex;justify-content:space-between;margin-top:10px;font-size:.88rem}
+.log li{padding:6px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.log{list-style:none;padding:0;margin:0}
+.sr{position:absolute;left:-9999px}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){
+  .app{grid-template-columns:1fr}
+  aside{display:none}
+  .topsel{display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:10;background:#1E2B3A;padding:10px 14px}
+  .topsel img{width:26px}
+  .topsel select{flex:1;background:#2A3A4C;color:#fff;border-color:#3B4D61;min-height:42px}
+  main{padding:16px 14px 50px}
+  .g2,.g3,.g4,.form{grid-template-columns:minmax(0,1fr)}
+  .kpi b{font-size:1.35rem}
+  .card{padding:16px}
+  .doc{grid-template-columns:64px minmax(0,1fr)}.doc img{width:64px;height:64px}.doc .order{grid-column:1/-1}
+  .cal button{min-height:52px;padding:4px}
+  .cal button small{font-size:.66rem}
+  .bars div{grid-template-columns:84px minmax(0,1fr) 48px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="topsel">
+  <img src="../assets/knc-mark-white.png" alt="">
+  <label class="sr" for="msel">관리 메뉴</label>
+  <select id="msel"></select>
+</div>
 <div class="app">
   <aside>
-    <div class="brand"><img src="../assets/knc-mark.png" alt="">김앤조 관리자</div>
-    <button data-p="dash">대시보드</button>
-    <button data-p="popup" aria-current="page">팝업</button>
-    <button data-p="sched">진료 일정·휴진</button>
-    <button data-p="posts">게시물·자료 올리기</button>
-    <button data-p="book">예약 신청</button>
-    <small>설정</small>
-    <button data-p="dash">의료진</button>
-    <button data-p="dash">페이지 문구</button>
-    <button data-p="dash">검색 설정</button>
+    <div class="brand"><img src="../assets/knc-mark-white.png" alt="">김앤조 관리자</div>
+    <nav id="nav" aria-label="관리 메뉴"></nav>
   </aside>
   <main>
-    <div class="bar"><h1 id="ttl">팝업</h1><span class="mock">목업 화면입니다. 버튼을 눌러도 저장되지 않습니다.</span></div>
-
-    <div class="panel" id="p-dash" hidden>
-      <div class="stats"><div class="stat"><span>이번 주 방문자</span><b>-</b></div><div class="stat"><span>예약 신청</span><b>-</b></div><div class="stat"><span>전화 버튼</span><b>-</b></div><div class="stat"><span>새 게시물</span><b>-</b></div></div>
-      <div class="card" style="margin-top:20px"><h2>오픈 후 GA4와 연결해 숫자가 채워집니다</h2><p style="margin:0;color:var(--muted)">의료진, 페이지 문구, 검색 설정 메뉴도 같은 방식으로 입력 칸을 고치고 저장하면 홈페이지에 바로 반영됩니다.</p></div>
-    </div>
-
-    <div class="panel" id="p-popup">
-      <div class="card">
-        <div class="bar" style="margin-bottom:10px"><h2 style="margin:0">등록된 팝업</h2><button class="btn btn-p">새 팝업 등록</button></div>
-        <table>
-          <thead><tr><th>이미지</th><th>제목</th><th>노출 기간</th><th>화면</th><th>상태</th><th></th></tr></thead>
-          <tbody>
-            <tr><td><img class="thumb" src="../assets/popup-2027.webp" alt=""></td><td>진료 요일 변경 안내 (2027년 1월)</td><td>2026-12-15 ~ 2027-01-31</td><td>PC · 모바일</td><td class="on">노출 중</td><td><button class="btn btn-l">수정</button></td></tr>
-            <tr><td><img class="thumb" src="../assets/news-shoulder.webp" alt=""></td><td>어깨 질환 진료 기준 기사</td><td>2026-12-01 ~ 2026-12-31</td><td>PC</td><td class="on">노출 중</td><td><button class="btn btn-l">수정</button></td></tr>
-            <tr><td><img class="thumb" src="../assets/news-tumor.webp" alt=""></td><td>골종양 수술 진료 기사</td><td>2026-11-01 ~ 2026-11-30</td><td>PC · 모바일</td><td class="off">기간 끝남</td><td><button class="btn btn-l">수정</button></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="card">
-        <h2>팝업 수정</h2>
-        <div class="form">
-          <label class="full">제목 (환자에게는 보이지 않음)<input value="진료 요일 변경 안내 (2027년 1월)"></label>
-          <label>노출 시작<input type="date" value="2026-12-15"></label>
-          <label>노출 종료<input type="date" value="2027-01-31"></label>
-          <div class="full drop">이미지를 끌어다 놓거나 눌러서 고르세요 (권장 900×900, JPG·PNG)</div>
-          <label class="full">이미지 설명 (시각장애인용 대체 문구)<textarea rows="2">2027년 1월부터 김재윤 원장 목요일 진료·수요일 휴진, 조환성 원장 수요일 진료·목요일 휴진</textarea></label>
-          <label>누르면 이동할 주소 (선택)<input placeholder="예: /doctors"></label>
-          <label>순서<select><option>1</option><option>2</option><option>3</option></select></label>
-          <div class="full checks"><label><input type="checkbox" checked> PC에 표시</label><label><input type="checkbox" checked> 모바일에 표시</label><label><input type="checkbox" checked> '오늘 하루 보지 않기' 버튼</label></div>
-          <div class="full" style="display:flex;gap:8px;justify-content:flex-end"><button class="btn btn-l">미리보기</button><button class="btn btn-p">저장</button></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" id="p-sched" hidden>
-      <div class="card">
-        <div class="bar" style="margin-bottom:12px"><h2 style="margin:0">2027년 1월 휴진 달력</h2><div><button class="btn btn-l">이전 달</button> <button class="btn btn-l">다음 달</button></div></div>
-        <div class="cal" id="cal"></div>
-        <p class="legend">원장 이름을 누르면 그날 휴진(빨간색)으로 바뀝니다. 저장하면 홈페이지 진료 일정표, 오늘 진료 표시, 구조화 데이터에 함께 반영됩니다. 요일별 기본 일정(수술일, 토요일 격주)은 아래에서 정합니다.</p>
-      </div>
-      <div class="card"><h2>요일별 기본 일정</h2>
-        <table><thead><tr><th>원장</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr></thead>
-        <tbody><tr><td>김재윤</td><td>진료</td><td>진료</td><td>수술</td><td>진료</td><td>진료</td><td>격주</td></tr><tr><td>조환성</td><td>진료</td><td>진료</td><td>진료</td><td>수술</td><td>진료</td><td>격주</td></tr></tbody></table>
-      </div>
-    </div>
-
-    <div class="panel" id="p-posts" hidden>
-      <div class="card"><h2>새 글 쓰기</h2>
-        <div class="form">
-          <label>게시판<select><option>원장 칼럼 (증상별 정보)</option><option>치료 사례</option><option>논문·학회</option><option>언론·홍보물</option><option>공지사항</option></select></label>
-          <label>관련 진료과<select><option>어깨</option><option>무릎</option><option>팔꿈치·손</option><option>척추</option><option>골·연부조직 종양</option></select></label>
-          <label class="full">제목<input placeholder="예: 내연골종(Enchondroma)의 증상"></label>
-          <label class="full">본문<textarea rows="6" placeholder="사진과 표를 넣을 수 있는 편집기가 들어갑니다"></textarea></label>
-          <div class="full drop">논문·홍보물 PDF나 이미지를 끌어다 놓으세요</div>
-          <label>작성 원장<select><option>김재윤</option><option>조환성</option></select></label>
-          <label>공개<select><option>바로 공개</option><option>예약 공개</option><option>임시 저장</option></select></label>
-          <div class="full" style="display:flex;gap:8px;justify-content:flex-end"><button class="btn btn-l">임시 저장</button><button class="btn btn-p">올리기</button></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel" id="p-book" hidden>
-      <div class="card"><h2>예약 신청</h2>
-        <table><thead><tr><th>신청일</th><th>이름</th><th>원장</th><th>희망일</th><th>부위</th><th>상태</th></tr></thead>
-        <tbody><tr><td colspan="6" style="color:var(--muted);text-align:center;padding:28px">오픈 후 홈페이지 예약 신청이 여기에 쌓입니다. 이름과 연락처는 일부 가려서 보여 주고, 확인 전화 후 '확정'으로 바꿉니다.</td></tr></tbody></table>
-      </div>
-    </div>
+    <div class="bar"><h1 id="ttl" tabindex="-1">대시보드</h1><span class="mock">목업 화면입니다. 저장되지 않습니다. (새로고침하면 처음 상태)</span></div>
+    <div id="view"></div>
   </main>
 </div>
+<dialog id="pv" aria-label="미리보기"><div class="pv" id="pvbody"></div><form method="dialog" style="padding:0 18px 18px;text-align:right"><button class="btn btn-p">닫기</button></form></dialog>
+
+<script src="../assets/data.js"></script>
 <script>
-const names = {dash:"대시보드",popup:"팝업",sched:"진료 일정·휴진",posts:"게시물·자료 올리기",book:"예약 신청"};
-document.querySelectorAll("aside button").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("aside button").forEach(x=>x.removeAttribute("aria-current"));
-  b.setAttribute("aria-current","page");
-  document.querySelectorAll(".panel").forEach(p=>p.hidden = p.id !== "p-"+b.dataset.p);
-  document.getElementById("ttl").textContent = names[b.dataset.p];
-}));
-// 2027년 1월 달력 (1일 = 금요일)
-const cal = document.getElementById("cal");
-const hd = ["일","월","화","수","목","금","토"];
-let h = hd.map(x=>`<div class="h">${x}</div>`).join("");
-for (let i=0;i<5;i++) h += `<div class="d blank"></div>`;
-for (let d=1; d<=31; d++){
-  const w = (5 + d - 1) % 7;
-  if (w===0 || d===1) { h += `<div class="d sun"><b>${d}</b>${d===1?'신정 휴진':'휴진'}</div>`; continue; }
-  let btns = "";
-  if (w!==3) btns += `<button data-off="false">김재윤</button>`;
-  if (w!==4) btns += `<button data-off="false">조환성</button>`;
-  h += `<div class="d"><b>${d}</b>${btns}</div>`;
+(function(){
+const K = window.KNC;
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DAYS = ["월","화","수","목","금","토"];
+const IMGS = ["popup-2027.webp","news-shoulder.webp","news-tumor.webp","news-80th.webp","building.webp","lobby.webp","d-hero.webp"];
+
+/* ───── 목업 상태 (실제 서비스에서는 Firebase에 저장) ───── */
+const S = {
+  popups:[
+    {id:1,img:"popup-2027.webp",title:"진료 요일 변경 안내 (2027년 1월)",link:"#schedule",start:"2026-12-15",end:"2027-01-31",pc:true,mo:true,today:true,on:true},
+    {id:2,img:"news-shoulder.webp",title:"어깨 질환 진료 기준 기사",link:"",start:"2026-12-01",end:"2026-12-31",pc:true,mo:false,today:true,on:true},
+    {id:3,img:"news-tumor.webp",title:"골종양 수술 진료 기사",link:"",start:"2026-11-01",end:"2026-11-30",pc:true,mo:true,today:true,on:false}
+  ],
+  hours:{wkS:"09:00",wkE:"18:00",lunchS:"13:00",lunchE:"14:00",satS:"09:00",satE:"12:30"},
+  docDays:JSON.parse(JSON.stringify(K.schedule.doctors)),
+  cal:{"2027-01-01":"hol","2027-01-15":"closed","2027-01-22":"short"},
+  calMonth:{y:2027,m:0},
+  posts:K.posts.map((p,i)=>({id:i+1,cat:p.type==="공지"?"공지":p.type,title:p.title,date:p.date,pub:"공개",sum:i%4===1?"":(p.title+"에 대한 안내입니다."),img:i%3===0?"":"news-tumor.webp",alt:i%3===0?"":"관련 이미지"})).concat([
+    {id:20,cat:"논문·언론",title:"조환성 원장, 근골격종양 학술지 논문 게재",date:"2026-10-12",pub:"공개",sum:"",img:"news-tumor.webp",alt:""},
+    {id:21,cat:"홍보물",title:"2027 진료 안내 리플렛 (PDF)",date:"2026-12-20",pub:"예약 발행 2027-01-02 09:00",sum:"진료시간과 원장별 진료 요일을 담은 안내문입니다.",img:"popup-2027.webp",alt:"2027 진료 안내 리플렛 표지"}
+  ]),
+  postTab:"전체",
+  doctors:K.doctors.map(d=>({...d,career:[...d.career],society:[...d.society]})),
+  pages:{
+    intro:"서울대학교 의과대학 동문인 두 대표원장이 어깨·팔꿈치·스포츠 손상과 뼈·연부조직 종양·무릎 진료를 나눠 맡습니다. 외래, 영상 검사, 수술, 입원(20병상), 물리치료를 한 건물에서 합니다.",
+    way:K.address+"\n"+K.subway,
+    parking:K.parking,
+    clinics:K.clinics.map(c=>({...c,items:c.items.join(", ")}))
+  },
+  faq:K.faq.map((f,i)=>({id:i+1,...f})),
+  naver:{url:"",label:"네이버 예약",header:true,mbar:true,doctor:true,faqLine:true},
+  seo:{
+    pages:[
+      {p:"홈",t:"김앤조서울정형외과 | 노원 상계동 정형외과 (어깨·무릎·골종양)",d:"노원구 상계동 정형외과. 어깨·팔꿈치·스포츠 손상, 뼈와 연부조직 종양, 무릎 진료. 4호선 상계역 도보 5분, 주차 가능, 입원실 20병상."},
+      {p:"의료진",t:"의료진 | 김앤조서울정형외과",d:"김재윤·조환성 대표원장의 전문 분야, 약력, 진료 요일."},
+      {p:"진료과목",t:"진료과목 | 김앤조서울정형외과",d:""},
+      {p:"진료시간·오시는 길",t:"진료시간·오시는 길 | 김앤조서울정형외과",d:"평일 09:00~18:00, 토요일 09:00~12:30, 점심 13:00~14:00. 노원구 노원로26길 181 청자빌딩 2~5층."},
+      {p:"자주 묻는 질문",t:"자주 묻는 질문 | 김앤조서울정형외과",d:"진료, 예약, 주차, 입원에 대해 많이 묻는 질문과 답."}
+    ],
+    og:"building.webp",naverCode:"",googleCode:""
+  },
+  accounts:[
+    {id:1,name:"김재윤",login:"director.kim",role:"전체 관리",tfa:true,last:"2026-12-29 21:10"},
+    {id:2,name:"원무과",login:"front.desk",role:"글쓰기만",tfa:false,last:"2026-12-30 09:02"}
+  ],
+  log:["2026-12-30 09:02 원무과: 공지 「비급여 항목 안내」 수정","2026-12-29 21:10 김재윤: 팝업 「진료 요일 변경 안내」 기간 변경"]
+};
+let editing = null;   // 현재 편집 중인 항목
+let current = "dash";
+
+function toast(msg){ const t=document.createElement("div"); t.className="toast"; t.setAttribute("role","status"); t.textContent=msg; document.body.append(t); setTimeout(()=>t.remove(),2200); }
+function logIt(msg){ const d=new Date(); const p=n=>String(n).padStart(2,"0"); S.log.unshift(`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())} 김재윤: ${msg}`); }
+const today = "2026-12-30";
+const popOn = p => p.on && p.start<=today && p.end>=today;
+function seoIssues(){
+  const a=[];
+  S.posts.filter(p=>!p.sum).forEach(p=>a.push({k:"설명 없는 글",t:p.title,go:"posts"}));
+  S.posts.filter(p=>p.img&&!p.alt).forEach(p=>a.push({k:"대체텍스트 없는 이미지",t:p.title,go:"posts"}));
+  S.seo.pages.filter(p=>!p.d).forEach(p=>a.push({k:"검색 설명 없는 페이지",t:p.p,go:"seo"}));
+  S.seo.pages.filter(p=>p.t.length>60).forEach(p=>a.push({k:"제목이 긴 페이지",t:p.p,go:"seo"}));
+  if(!S.naver.url) a.push({k:"네이버 예약 주소 미확인",t:"네이버 예약 연결",go:"naver"});
+  return a;
 }
-cal.innerHTML = h;
-cal.addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; b.dataset.off = b.dataset.off!=="true"; });
+
+/* ───── 메뉴 ───── */
+const MENU = [
+  ["운영"],["dash","대시보드"],["popup","팝업"],["sched","진료 일정·휴진"],["naver","네이버 예약 연결"],
+  ["콘텐츠"],["posts","공지·게시판"],["doctors","의료진"],["pages","진료과목·페이지 문구"],["faq","자주 묻는 질문(FAQ)"],
+  ["검색·분석"],["seo","검색 설정 (SEO·AEO·GEO)"],["stats","통계"],
+  ["설정"],["accounts","계정·권한"]
+];
+function drawNav(){
+  const iss = seoIssues().length;
+  $("#nav").innerHTML = MENU.map(m=>m.length===1?`<small>${m[0]}</small>`:`<button type="button" data-p="${m[0]}" ${m[0]===current?'aria-current="page"':""}><span>${m[1]}</span>${m[0]==="seo"&&iss?`<span class="cnt" aria-label="점검 ${iss}건">${iss}</span>`:""}</button>`).join("");
+  $("#msel").innerHTML = MENU.filter(m=>m.length>1).map(m=>`<option value="${m[0]}" ${m[0]===current?"selected":""}>${m[1]}</option>`).join("");
+}
+function go(p,focus=true){ current=p; editing=null; drawNav(); render(); if(focus){ $("#ttl").focus({preventScroll:true}); window.scrollTo(0,0);} }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-p]"); if(b){ go(b.dataset.p); } });
+$("#msel").addEventListener("change",e=>go(e.target.value));
+
+const R = {};
+function render(){ const m=MENU.find(x=>x[0]===current); $("#ttl").textContent=m[1]; $("#view").innerHTML=R[current](); bind[current]&&bind[current](); }
+const bind = {};
+
+/* ───── 대시보드 ───── */
+R.dash = ()=>{
+  const iss=seoIssues(); const closed=Object.entries(S.cal).filter(([d,v])=>d.startsWith("2027-01")&&v!=="hol");
+  return `
+  <div class="grid g4" style="margin-bottom:18px">
+    <div class="kpi"><span>오늘 방문 <span class="tag ex">예시</span></span><b>184</b></div>
+    <div class="kpi"><span>이번 주 방문 <span class="tag ex">예시</span></span><b>1,126</b></div>
+    <div class="kpi"><span>전화 버튼 클릭 (이번 주) <span class="tag ex">예시</span></span><b>73</b></div>
+    <div class="kpi"><span>길찾기 클릭 (이번 주) <span class="tag ex">예시</span></span><b>41</b></div>
+    <div class="kpi"><span>네이버 예약 버튼 클릭 (이번 주) <span class="tag ex">예시</span></span><b>58</b></div>
+    <div class="kpi"><span>노출 중인 팝업</span><b>${S.popups.filter(popOn).length}개</b></div>
+    <div class="kpi"><span>1월 휴진·단축 진료</span><b>${closed.length}일</b></div>
+    <div class="kpi"><span>검색 점검 항목</span><b style="color:${iss.length?"var(--red)":"var(--ok)"}">${iss.length}건</b></div>
+  </div>
+  <p class="note" style="margin:-6px 0 18px">방문·클릭 숫자는 오픈 후 GA4와 연결되면 실제 값으로 채워집니다.</p>
+  <div class="grid g2">
+    <div class="card"><h2>최근 글</h2><div class="tw"><table><tbody>${S.posts.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(p=>`<tr><td><span class="tag">${esc(p.cat)}</span></td><td>${esc(p.title)}</td><td class="off">${p.date}</td></tr>`).join("")}</tbody></table></div>
+      <div class="acts" style="margin-top:12px"><button class="btn btn-p" data-p="posts">새 글 쓰기</button></div></div>
+    <div class="card"><h2>검색 점검 <small>수정하면 바로 줄어듭니다</small></h2>
+      ${iss.length?`<ul class="chk">${Object.entries(iss.reduce((a,x)=>(a[x.k]=(a[x.k]||0)+1,a),{})).map(([k,n])=>`<li><span class="tag warn">${n}건</span><span>${k}</span></li>`).join("")}</ul>`:`<p class="on">점검할 항목이 없습니다.</p>`}
+      <div class="acts" style="margin-top:12px"><button class="btn btn-l" data-p="seo">검색 설정 열기</button></div></div>
+  </div>
+  <div class="card"><h2>노출 중인 팝업</h2>${S.popups.filter(popOn).map(p=>`<p style="margin:4px 0">${esc(p.title)} <span class="off">(${p.start} ~ ${p.end})</span></p>`).join("")||"<p class=off>없음</p>"}</div>`;
+};
+
+/* ───── 팝업 ───── */
+R.popup = ()=>{
+  const e = editing;
+  return `
+  <div class="card"><div class="bar" style="margin-bottom:10px"><h2 style="margin:0">등록된 팝업 <small>위에 있는 팝업이 먼저 뜹니다</small></h2><button class="btn btn-p" data-act="new">새 팝업 등록</button></div>
+  <div class="tw"><table><thead><tr><th>순서</th><th>이미지</th><th>제목</th><th>기간</th><th>노출 기기</th><th>상태</th><th></th></tr></thead><tbody>
+  ${S.popups.map((p,i)=>`<tr><td><div class="order"><button class="btn btn-l btn-s" data-up="${i}" aria-label="${esc(p.title)} 위로" ${i?"":"disabled"}>▲</button><button class="btn btn-l btn-s" data-down="${i}" aria-label="${esc(p.title)} 아래로" ${i<S.popups.length-1?"":"disabled"}>▼</button></div></td>
+    <td><img class="thumb" src="../assets/${p.img}" alt=""></td><td>${esc(p.title)}</td><td style="white-space:nowrap">${p.start} ~ ${p.end}</td><td>${[p.pc&&"PC",p.mo&&"모바일"].filter(Boolean).join(" · ")||"-"}</td>
+    <td class="${popOn(p)?"on":"off"}">${popOn(p)?"노출 중":(p.on?(p.end<today?"기간 끝남":"대기"):"꺼짐")}</td>
+    <td><div class="order"><button class="btn btn-l btn-s" data-edit="${p.id}">수정</button><button class="btn btn-l btn-s" data-pv="${p.id}">미리보기</button></div></td></tr>`).join("")}
+  </tbody></table></div></div>
+  ${e?`<div class="card"><h2>${e.id?"팝업 수정":"새 팝업"}</h2>
+  <form class="form" id="pf">
+    <label class="full">제목 (관리용, 화면에는 이미지가 보입니다)<input type="text" name="title" required value="${esc(e.title)}"></label>
+    <label>이미지<select name="img">${IMGS.map(i=>`<option ${i===e.img?"selected":""}>${i}</option>`).join("")}</select><span class="note">실제 화면에서는 파일을 끌어다 놓아 올립니다. 권장 600×800px</span></label>
+    <label>누르면 이동할 주소 (선택)<input type="text" name="link" value="${esc(e.link)}" placeholder="예) /notice/12 또는 네이버 예약"></label>
+    <label>시작일<input type="date" name="start" value="${e.start}"></label>
+    <label>종료일<input type="date" name="end" value="${e.end}"></label>
+    <div class="fl full">노출 위치<div class="checks"><label><input type="checkbox" name="pc" ${e.pc?"checked":""}> PC</label><label><input type="checkbox" name="mo" ${e.mo?"checked":""}> 모바일</label><label><input type="checkbox" name="today" ${e.today?"checked":""}> 「오늘 하루 보지 않기」 버튼 표시</label><label><input type="checkbox" name="on" ${e.on?"checked":""}> 노출 켜기</label></div></div>
+    <div class="full acts"><button type="button" class="btn btn-l" data-act="cancel">취소</button>${e.id?`<button type="button" class="btn btn-d" data-act="del">삭제</button>`:""}<button type="button" class="btn btn-l" data-act="pvform">미리보기</button><button class="btn btn-p">저장</button></div>
+  </form></div>`:""}`;
+};
+function showPv(p){ $("#pvbody").innerHTML=`<img src="../assets/${p.img}" alt="${esc(p.title)}"><div class="pvb">${p.today?"<span>오늘 하루 보지 않기</span>":"<span></span>"}<span>닫기</span></div><p class="note">${[p.pc&&"PC",p.mo&&"모바일"].filter(Boolean).join(" · ")} · ${p.start} ~ ${p.end}</p>`; $("#pv").showModal(); }
+bind.popup = ()=>{
+  const v=$("#view");
+  v.onclick = e=>{
+    const t=e.target.closest("button"); if(!t) return;
+    if(t.dataset.up){ const i=+t.dataset.up; [S.popups[i-1],S.popups[i]]=[S.popups[i],S.popups[i-1]]; render(); toast("순서를 바꿨습니다"); }
+    else if(t.dataset.down){ const i=+t.dataset.down; [S.popups[i+1],S.popups[i]]=[S.popups[i],S.popups[i+1]]; render(); toast("순서를 바꿨습니다"); }
+    else if(t.dataset.edit){ editing={...S.popups.find(p=>p.id==t.dataset.edit)}; render(); $("#pf input").focus(); }
+    else if(t.dataset.pv){ showPv(S.popups.find(p=>p.id==t.dataset.pv)); }
+    else if(t.dataset.act==="new"){ editing={id:0,img:IMGS[0],title:"",link:"",start:today,end:"2027-01-31",pc:true,mo:true,today:true,on:true}; render(); $("#pf input").focus(); }
+    else if(t.dataset.act==="cancel"){ editing=null; render(); }
+    else if(t.dataset.act==="del"){ S.popups=S.popups.filter(p=>p.id!==editing.id); logIt(`팝업 「${editing.title}」 삭제`); editing=null; render(); toast("삭제했습니다"); }
+    else if(t.dataset.act==="pvform"){ showPv(readPopup()); }
+  };
+  const f=$("#pf"); if(f) f.onsubmit=e=>{ e.preventDefault(); const p=readPopup(); if(!p.title){toast("제목을 입력해 주세요");return;} if(p.id){ S.popups[S.popups.findIndex(x=>x.id===p.id)]=p; } else { p.id=Date.now(); S.popups.unshift(p); } logIt(`팝업 「${p.title}」 저장`); editing=null; render(); drawNav(); toast("저장했습니다. 홈페이지에 바로 반영됩니다"); };
+};
+function readPopup(){ const f=$("#pf"); const g=n=>f.elements[n]; return {id:editing.id,title:g("title").value.trim(),img:g("img").value,link:g("link").value,start:g("start").value,end:g("end").value,pc:g("pc").checked,mo:g("mo").checked,today:g("today").checked,on:g("on").checked}; }
+
+/* ───── 진료 일정·휴진 ───── */
+const MARK={o:"진료",s:"수술일(외래 휴진)",a:"격주 진료",x:"휴진"};
+R.sched = ()=>{
+  const {y,m}=S.calMonth; const first=new Date(y,m,1).getDay(); const days=new Date(y,m+1,0).getDate();
+  const p=n=>String(n).padStart(2,"0");
+  let cells=["일","월","화","수","목","금","토"].map(d=>`<div class="h">${d}</div>`).join("")+"<div class=blank></div>".repeat(first);
+  for(let d=1;d<=days;d++){ const key=`${y}-${p(m+1)}-${p(d)}`; const st=S.cal[key]; const dow=(first+d-1)%7;
+    cells+=`<button type="button" data-day="${key}" class="${st||""} ${dow===0?"sun":""}" aria-label="${m+1}월 ${d}일 ${st==="closed"?"휴진":st==="short"?"단축 진료":st==="hol"?"공휴일":dow===0?"일요일 휴진":"정상 진료"}"><span>${d}</span><small>${st==="closed"?"휴진":st==="short"?"단축":st==="hol"?"공휴일":""}</small></button>`; }
+  const h=S.hours;
+  return `
+  <div class="grid g2">
+  <div class="card"><h2>요일별 기본 진료시간</h2>
+    <form class="form" id="hf">
+      <label>평일 시작<input type="time" name="wkS" value="${h.wkS}"></label><label>평일 끝<input type="time" name="wkE" value="${h.wkE}"></label>
+      <label>점심 시작<input type="time" name="lunchS" value="${h.lunchS}"></label><label>점심 끝<input type="time" name="lunchE" value="${h.lunchE}"></label>
+      <label>토요일 시작<input type="time" name="satS" value="${h.satS}"></label><label>토요일 끝<input type="time" name="satE" value="${h.satE}"></label>
+      <div class="full acts"><button class="btn btn-p">저장</button></div>
+    </form>
+    <p class="note">저장하면 홈페이지 진료시간표, 「지금 진료 중」 표시, 검색엔진용 구조화 데이터(openingHours)가 함께 바뀝니다.</p>
+  </div>
+  <div class="card"><h2>원장별 진료 요일</h2>
+    ${S.doctors.map(d=>`<div style="margin-bottom:14px"><b>${esc(d.name)} ${esc(d.role)}</b><div class="dayset" style="margin-top:6px">${DAYS.map((w,i)=>`<label class="fl" style="font-weight:500">${w}<select data-dd="${d.id}" data-i="${i}">${Object.entries(MARK).map(([k,v])=>`<option value="${k}" ${S.docDays[d.id]?.[i]===k?"selected":""}>${v}</option>`).join("")}</select></label>`).join("")}</div></div>`).join("")}
+    <p class="note">홈페이지 외래진료일정표와 의료진 카드의 진료 요일에 반영됩니다.</p>
+  </div></div>
+  <div class="card"><div class="bar" style="margin-bottom:10px"><h2 style="margin:0">${y}년 ${m+1}월 휴진 달력 <small>날짜를 누를 때마다 정상 → 휴진 → 단축 진료 → 정상</small></h2>
+    <div class="order"><button class="btn btn-l" data-mv="-1">이전 달</button><button class="btn btn-l" data-mv="1">다음 달</button><button class="btn btn-l" data-act="hol">공휴일 불러오기</button></div></div>
+    <div class="cal">${cells}</div>
+    <p class="note">휴진·단축 진료일은 홈페이지 상단 안내 띠와 팝업 후보로 자동 올라갑니다.</p>
+  </div>`;
+};
+bind.sched = ()=>{
+  $("#hf").onsubmit=e=>{ e.preventDefault(); const f=e.target; Object.keys(S.hours).forEach(k=>S.hours[k]=f.elements[k].value); logIt("기본 진료시간 저장"); toast("저장했습니다"); };
+  $("#view").onchange=e=>{ const s=e.target.closest("[data-dd]"); if(s){ S.docDays[s.dataset.dd][+s.dataset.i]=s.value; logIt("원장별 진료 요일 변경"); toast("진료 요일을 바꿨습니다"); } };
+  $("#view").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.day){ const k=b.dataset.day; const cur=S.cal[k]; if(cur==="hol"){toast("공휴일은 자동 휴진입니다");return;} S.cal[k]=!cur?"closed":cur==="closed"?"short":undefined; if(!S.cal[k]) delete S.cal[k]; render(); $(`[data-day="${k}"]`).focus(); }
+    else if(b.dataset.mv){ let {y,m}=S.calMonth; m+=+b.dataset.mv; if(m<0){m=11;y--;} if(m>11){m=0;y++;} S.calMonth={y,m}; render(); }
+    else if(b.dataset.act==="hol"){ ["2027-01-01","2027-02-06","2027-02-07","2027-02-08","2027-02-09","2027-03-01","2027-03-03"].forEach(d=>S.cal[d]="hol"); render(); toast("2027년 공휴일을 불러왔습니다 (예시)"); }
+  };
+};
+
+/* ───── 공지·게시판 ───── */
+const CATS=["공지","치료사례","증상별정보","논문·언론","홍보물"];
+const CATN={"증상별정보":"증상별 정보","홍보물":"홍보물(PDF)"};
+R.posts = ()=>{
+  const tab=S.postTab; const list=S.posts.filter(p=>tab==="전체"||p.cat===tab).sort((a,b)=>b.date.localeCompare(a.date));
+  const e=editing;
+  return `
+  <div class="tabs" role="group" aria-label="게시판">${["전체",...CATS].map(c=>`<button type="button" data-tab="${c}" aria-pressed="${c===tab}">${CATN[c]||c} <span class="off">${c==="전체"?S.posts.length:S.posts.filter(p=>p.cat===c).length}</span></button>`).join("")}</div>
+  ${e?editor(e):""}
+  <div class="card"><div class="bar" style="margin-bottom:10px"><h2 style="margin:0">${CATN[tab]||tab} 글</h2><button class="btn btn-p" data-act="write">글쓰기</button></div>
+  <div class="tw"><table><thead><tr><th>분류</th><th>제목</th><th>작성일</th><th>공개</th><th>검색 설명</th><th></th></tr></thead><tbody>
+  ${list.map(p=>`<tr><td><span class="tag">${CATN[p.cat]||p.cat}</span></td><td>${esc(p.title)}</td><td class="off" style="white-space:nowrap">${p.date}</td><td>${esc(p.pub)}</td><td>${p.sum?'<span class="tag ok">있음</span>':'<span class="tag warn">없음</span>'}</td><td><button class="btn btn-l btn-s" data-edit="${p.id}">수정</button></td></tr>`).join("")||`<tr><td colspan=6 class=off>글이 없습니다.</td></tr>`}
+  </tbody></table></div></div>`;
+};
+function editor(e){
+  const isCase=e.cat==="치료사례";
+  return `<div class="card"><h2>${e.id?"글 수정":"새 글 쓰기"}</h2>
+  <form class="form" id="wf" novalidate>
+    <label>분류<select name="cat">${CATS.map(c=>`<option value="${c}" ${c===e.cat?"selected":""}>${CATN[c]||c}</option>`).join("")}</select></label>
+    <label>공개 방식<select name="pubmode"><option ${!e.pub.startsWith("예약")?"selected":""}>바로 공개</option><option ${e.pub.startsWith("예약")?"selected":""}>예약 발행</option><option>비공개(임시 저장)</option></select></label>
+    <label class="full">제목<input type="text" name="title" value="${esc(e.title)}" required></label>
+    <div class="fl full"><span>본문</span>
+      <div><div class="ed-tools" role="toolbar" aria-label="본문 서식"><button type="button" aria-label="굵게"><b>B</b></button><button type="button" aria-label="제목">H2</button><button type="button" aria-label="목록">•</button><button type="button" aria-label="링크">링크</button><button type="button" aria-label="이미지 넣기">사진</button><button type="button" aria-label="표 넣기">표</button></div>
+      <div class="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="본문">${e.id?`<p>${esc(e.title)} 본문입니다. 사진과 표를 넣을 수 있습니다.</p>`:""}</div></div></div>
+    <label>대표 이미지<select name="img"><option value="">없음</option>${IMGS.map(i=>`<option ${i===e.img?"selected":""}>${i}</option>`).join("")}</select></label>
+    <label>대표 이미지 설명(대체텍스트)<input type="text" name="alt" value="${esc(e.alt)}" placeholder="예) 어깨 MRI 사진"></label>
+    <label>첨부 파일 (이미지·PDF)<input type="file" accept="image/*,.pdf" multiple></label>
+    <label>예약 발행 시각<input type="datetime-local" name="when" value="2027-01-02T09:00"></label>
+    <label class="full">검색용 요약 <span class="len" id="sumlen"></span><textarea name="sum" maxlength="200" placeholder="검색 결과와 AI 답변에 보일 1~2문장 요약 (80~160자 권장)">${esc(e.sum)}</textarea></label>
+    ${isCase?`<div class="full legal" id="legal"><b>치료사례 의료광고 확인 (모두 체크해야 올릴 수 있습니다)</b>
+      <div class="checks" style="flex-direction:column;gap:6px">
+        <label><input type="checkbox" name="lg1" required> 환자에게 게시 동의를 받았습니다</label>
+        <label><input type="checkbox" name="lg2" required> 얼굴·이름·등록번호 등 개인정보를 가렸습니다</label>
+        <label><input type="checkbox" name="lg3" required> 치료 효과를 보장하거나 과장하는 표현이 없습니다</label>
+      </div><p class="note">의료법 제56조 의료광고 금지 기준. 전후 사진이 있으면 게시 전 의료광고 심의 대상인지 확인합니다.</p></div>`:""}
+    <div class="full acts"><button type="button" class="btn btn-l" data-act="cancel">취소</button><button type="button" class="btn btn-l" data-act="draft">임시 저장</button><button class="btn btn-p">올리기</button></div>
+  </form></div>`;
+}
+bind.posts = ()=>{
+  const v=$("#view");
+  v.onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.tab){ S.postTab=b.dataset.tab; editing=null; render(); }
+    else if(b.dataset.act==="write"){ editing={id:0,cat:S.postTab==="전체"?"공지":S.postTab,title:"",pub:"공개",sum:"",img:"",alt:""}; render(); $("#wf [name=title]").focus(); }
+    else if(b.dataset.edit){ editing={...S.posts.find(p=>p.id==b.dataset.edit)}; render(); $("#wf [name=title]").focus(); }
+    else if(b.dataset.act==="cancel"){ editing=null; render(); }
+    else if(b.dataset.act==="draft"){ toast("임시 저장했습니다 (공개되지 않음)"); }
+  };
+  const f=$("#wf"); if(!f) return;
+  const upd=()=>{ const n=f.elements.sum.value.length; const l=$("#sumlen"); l.textContent=`${n}자`; l.className="len"+(n&&(n<40||n>160)?" over":""); };
+  f.elements.sum.addEventListener("input",upd); upd();
+  f.elements.cat.addEventListener("change",()=>{ editing={...editing,...readPost(f),cat:f.elements.cat.value}; render(); });
+  f.onsubmit=ev=>{ ev.preventDefault(); const p=readPost(f);
+    if(!p.title){ toast("제목을 입력해 주세요"); f.elements.title.focus(); return; }
+    if(p.cat==="치료사례" && !["lg1","lg2","lg3"].every(n=>f.elements[n].checked)){ toast("치료사례는 의료광고 확인 3가지를 모두 체크해야 올릴 수 있습니다"); $("#legal").scrollIntoView({block:"center"}); f.elements.lg1.focus(); return; }
+    if(p.id){ S.posts[S.posts.findIndex(x=>x.id===p.id)]=p; } else { p.id=Date.now(); S.posts.unshift(p); }
+    logIt(`${CATN[p.cat]||p.cat} 「${p.title}」 ${p.pub.startsWith("예약")?"예약 발행":"올림"}`); editing=null; S.postTab=p.cat; render(); drawNav(); toast(p.pub.startsWith("예약")?"예약 발행으로 저장했습니다":"올렸습니다. 사이트맵에도 자동으로 추가됩니다"); };
+};
+function readPost(f){ const mode=f.elements.pubmode.value; return {id:editing.id,cat:f.elements.cat.value,title:f.elements.title.value.trim(),date:editing.date||today,pub:mode==="예약 발행"?"예약 발행 "+f.elements.when.value.replace("T"," "):mode==="바로 공개"?"공개":"비공개",sum:f.elements.sum.value.trim(),img:f.elements.img.value,alt:f.elements.alt.value.trim()}; }
+
+/* ───── 의료진 ───── */
+R.doctors = ()=>{
+  const e=editing;
+  return `
+  ${e?`<div class="card"><h2>${e.id?"의사 정보 수정":"의사 추가"}</h2><form class="form" id="df">
+    <label>이름<input type="text" name="name" value="${esc(e.name)}" required></label>
+    <label>직함<input type="text" name="role" value="${esc(e.role)}"></label>
+    <label>사진<select name="photo">${["dr-kim.webp","dr-cho.webp"].map(i=>`<option ${i===e.photo?"selected":""}>${i}</option>`).join("")}</select></label>
+    <label>전문 분야 (쉼표로 구분)<input type="text" name="focus" value="${esc(e.focus.join(", "))}"></label>
+    <label class="full">약력 (한 줄에 하나)<textarea name="career">${esc(e.career.join("\n"))}</textarea></label>
+    <label class="full">학회 활동 (한 줄에 하나)<textarea name="society">${esc(e.society.join("\n"))}</textarea></label>
+    <p class="note full">진료 요일은 「진료 일정·휴진」 메뉴에서 바꿉니다. 저장하면 의사 소개 구조화 데이터(Physician)도 같이 바뀝니다.</p>
+    <div class="full acts"><button type="button" class="btn btn-l" data-act="cancel">취소</button><button class="btn btn-p">저장</button></div></form></div>`:""}
+  <div class="card"><div class="bar" style="margin-bottom:12px"><h2 style="margin:0">의료진 <small>위에서부터 홈페이지에 보이는 순서</small></h2><button class="btn btn-p" data-act="add">의사 추가</button></div>
+  ${S.doctors.map((d,i)=>`<div class="doc"><img src="../assets/${d.photo}" alt="${esc(d.name)} 원장 사진"><div><h3>${esc(d.name)} <span class="off" style="font-size:.88rem">${esc(d.role)}</span></h3><p>${esc(d.focus.join(" · "))}</p>
+    <p>진료: ${DAYS.map((w,j)=>({o:w,a:w+"(격주)"}[S.docDays[d.id]?.[j]])).filter(Boolean).join(", ")||"-"}</p><p>${esc(d.career[0]||"")} 외 ${Math.max(0,d.career.length-1)}개 약력 · 학회 ${d.society.length}개</p></div>
+    <div class="order"><button class="btn btn-l btn-s" data-up="${i}" ${i?"":"disabled"} aria-label="${esc(d.name)} 위로">▲</button><button class="btn btn-l btn-s" data-down="${i}" ${i<S.doctors.length-1?"":"disabled"} aria-label="${esc(d.name)} 아래로">▼</button><button class="btn btn-l btn-s" data-edit="${d.id}">수정</button></div></div>`).join("")}
+  </div>`;
+};
+bind.doctors = ()=>{
+  $("#view").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.up){ const i=+b.dataset.up; [S.doctors[i-1],S.doctors[i]]=[S.doctors[i],S.doctors[i-1]]; render(); toast("순서를 바꿨습니다"); }
+    else if(b.dataset.down){ const i=+b.dataset.down; [S.doctors[i+1],S.doctors[i]]=[S.doctors[i],S.doctors[i+1]]; render(); toast("순서를 바꿨습니다"); }
+    else if(b.dataset.edit){ editing=JSON.parse(JSON.stringify(S.doctors.find(d=>d.id===b.dataset.edit))); render(); $("#df input").focus(); }
+    else if(b.dataset.act==="add"){ editing={id:"",name:"",role:"원장",photo:"dr-kim.webp",focus:[],career:[],society:[]}; render(); $("#df input").focus(); }
+    else if(b.dataset.act==="cancel"){ editing=null; render(); }
+  };
+  const f=$("#df"); if(f) f.onsubmit=ev=>{ ev.preventDefault(); const g=n=>f.elements[n].value; if(!g("name").trim()){toast("이름을 입력해 주세요");return;}
+    const d={...editing,name:g("name").trim(),role:g("role"),photo:g("photo"),focus:g("focus").split(",").map(s=>s.trim()).filter(Boolean),career:g("career").split("\n").map(s=>s.trim()).filter(Boolean),society:g("society").split("\n").map(s=>s.trim()).filter(Boolean)};
+    if(d.id){ S.doctors[S.doctors.findIndex(x=>x.id===d.id)]=d; } else { d.id="doc"+Date.now(); S.docDays[d.id]=["o","o","o","o","o","x"]; S.doctors.push(d); }
+    logIt(`의료진 「${d.name}」 저장`); editing=null; render(); toast("저장했습니다"); };
+};
+
+/* ───── 진료과목·페이지 문구 ───── */
+R.pages = ()=>`
+  <div class="card"><h2>진료과목 소개</h2>
+  <form id="cf">${S.pages.clinics.map((c,i)=>`<fieldset style="border:1px solid var(--line);border-radius:8px;padding:12px;margin:0 0 10px"><legend style="font-weight:700;padding:0 6px">${esc(c.name)}</legend>
+    <div class="form"><label>과목 이름<input type="text" name="n${i}" value="${esc(c.name)}"></label><label>대표 질환 (쉼표로 구분)<input type="text" name="i${i}" value="${esc(c.items)}"></label>
+    <label class="full">이럴 때 오세요 (한 문장)<input type="text" name="l${i}" value="${esc(c.lead)}"></label></div></fieldset>`).join("")}
+  <div class="acts"><button class="btn btn-p">진료과목 저장</button></div></form></div>
+  <div class="card"><h2>병원 소개·오시는 길·주차</h2>
+  <form class="form" id="tf">
+    <label class="full">병원 소개 <span class="len">${S.pages.intro.length}자</span><textarea name="intro">${esc(S.pages.intro)}</textarea></label>
+    <label class="full">오시는 길<textarea name="way">${esc(S.pages.way)}</textarea></label>
+    <label class="full">주차 안내<input type="text" name="parking" value="${esc(S.pages.parking)}"></label>
+    <div class="full acts"><button class="btn btn-p">문구 저장</button></div></form>
+  <p class="note">주소·전화번호는 병원 구조화 데이터(MedicalClinic)와 네이버·구글 지도 정보와 같게 유지해야 검색에서 한 병원으로 묶입니다.</p></div>`;
+bind.pages = ()=>{
+  $("#cf").onsubmit=e=>{ e.preventDefault(); const f=e.target; S.pages.clinics.forEach((c,i)=>{ c.name=f.elements["n"+i].value; c.items=f.elements["i"+i].value; c.lead=f.elements["l"+i].value; }); logIt("진료과목 소개 저장"); render(); toast("저장했습니다"); };
+  $("#tf").onsubmit=e=>{ e.preventDefault(); const f=e.target; ["intro","way","parking"].forEach(k=>S.pages[k]=f.elements[k].value); logIt("병원 소개 문구 저장"); render(); toast("저장했습니다"); };
+};
+
+/* ───── FAQ ───── */
+R.faq = ()=>{
+  const e=editing;
+  return `
+  <div class="card" style="background:#EEF5F5;border-color:#CFE3E4"><b>FAQ는 검색엔진과 AI 답변에 그대로 쓰입니다 (AEO)</b><p class="note" style="color:var(--ink)">질문은 환자가 실제로 묻는 말투로, 답은 첫 문장에 결론을 쓰면 검색 결과와 AI 답변에 인용되기 쉽습니다. 저장하면 FAQ 구조화 데이터(FAQPage)가 자동으로 만들어집니다.</p></div>
+  ${e?`<div class="card"><h2>${e.id?"질문 수정":"질문 추가"}</h2><form class="form" id="ff">
+    <label class="full">질문<input type="text" name="q" value="${esc(e.q)}" required placeholder="예) 주말에도 진료하나요?"></label>
+    <label class="full">답 <span class="len" id="alen"></span><textarea name="a">${esc(e.a)}</textarea></label>
+    <div class="full acts"><button type="button" class="btn btn-l" data-act="cancel">취소</button>${e.id?'<button type="button" class="btn btn-d" data-act="del">삭제</button>':""}<button class="btn btn-p">저장</button></div></form></div>`:""}
+  <div class="card"><div class="bar" style="margin-bottom:12px"><h2 style="margin:0">질문 ${S.faq.length}개</h2><button class="btn btn-p" data-act="add">질문 추가</button></div>
+  ${S.faq.map((f,i)=>`<div class="faq"><div><b>${esc(f.q)}</b><p>${esc(f.a)}</p></div><div class="order"><button class="btn btn-l btn-s" data-up="${i}" ${i?"":"disabled"} aria-label="위로">▲</button><button class="btn btn-l btn-s" data-down="${i}" ${i<S.faq.length-1?"":"disabled"} aria-label="아래로">▼</button><button class="btn btn-l btn-s" data-edit="${f.id}">수정</button></div></div>`).join("")}</div>`;
+};
+bind.faq = ()=>{
+  $("#view").onclick=e=>{ const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.up){ const i=+b.dataset.up; [S.faq[i-1],S.faq[i]]=[S.faq[i],S.faq[i-1]]; render(); }
+    else if(b.dataset.down){ const i=+b.dataset.down; [S.faq[i+1],S.faq[i]]=[S.faq[i],S.faq[i+1]]; render(); }
+    else if(b.dataset.edit){ editing={...S.faq.find(f=>f.id==b.dataset.edit)}; render(); $("#ff input").focus(); }
+    else if(b.dataset.act==="add"){ editing={id:0,q:"",a:""}; render(); $("#ff input").focus(); }
+    else if(b.dataset.act==="cancel"){ editing=null; render(); }
+    else if(b.dataset.act==="del"){ S.faq=S.faq.filter(f=>f.id!==editing.id); editing=null; render(); toast("삭제했습니다"); }
+  };
+  const f=$("#ff"); if(!f) return;
+  const u=()=>{$("#alen").textContent=f.elements.a.value.length+"자";}; f.elements.a.addEventListener("input",u); u();
+  f.onsubmit=ev=>{ ev.preventDefault(); const q=f.elements.q.value.trim(), a=f.elements.a.value.trim(); if(!q||!a){toast("질문과 답을 모두 입력해 주세요");return;}
+    if(editing.id){ Object.assign(S.faq.find(x=>x.id===editing.id),{q,a}); } else S.faq.push({id:Date.now(),q,a});
+    logIt(`FAQ 「${q}」 저장`); editing=null; render(); toast("저장했습니다"); };
+};
+
+/* ───── 네이버 예약 연결 ───── */
+R.naver = ()=>{ const n=S.naver; return `
+  <div class="grid g2">
+  <div class="card"><h2>예약 연결 설정</h2>
+    <form class="form" id="nf">
+      <label class="full">네이버 예약 주소 <span class="tag warn">병원 확인 필요</span><input type="url" name="url" value="${esc(n.url)}" placeholder="https://naver.me/FHYfzFKO (지금은 네이버 지도 링크, 실제 예약 주소로 교체)"></label>
+      <label class="full">버튼 문구<input type="text" name="label" value="${esc(n.label)}"></label>
+      <div class="full">
+        ${[["header","상단 메뉴의 예약 버튼"],["mbar","모바일 하단 고정 바"],["doctor","의료진 카드의 「원장 예약」 버튼"],["faqLine","자주 묻는 질문 답변 속 예약 안내"]].map(([k,t])=>`<div class="toggle"><span>${t}</span><span class="sw"><input type="checkbox" name="${k}" ${n[k]?"checked":""} aria-label="${t}"><span></span></span></div>`).join("")}
+      </div>
+      <div class="full acts"><a class="btn btn-l" href="${esc(n.url||"https://naver.me/FHYfzFKO")}" target="_blank" rel="noopener" style="text-decoration:none">새 창으로 열어 보기</a><button class="btn btn-p">저장</button></div>
+    </form></div>
+  <div class="card"><h2>예약은 이렇게 흘러갑니다</h2>
+    <ul class="chk">
+      <li><span class="tag">1</span><span>환자가 홈페이지의 「${esc(n.label)}」 버튼을 누르면 네이버 예약 화면이 새 창으로 열립니다.</span></li>
+      <li><span class="tag">2</span><span>날짜·시간·원장 선택과 본인 확인은 네이버에서 합니다. 홈페이지는 환자 이름이나 연락처를 받지 않습니다.</span></li>
+      <li><span class="tag">3</span><span>예약 확정, 변경, 하루 전 알림 문자는 네이버 예약이 보냅니다. 문자 비용과 문자 서비스 연결은 필요 없습니다.</span></li>
+      <li><span class="tag">4</span><span>예약 목록 확인과 승인은 네이버 스마트플레이스 관리자에서 합니다.</span></li>
+    </ul>
+    <p class="note">버튼 클릭 수는 GA4 이벤트(naver_booking_click)로 집계해 통계와 주간 보고서에 넣습니다.</p></div></div>`; };
+bind.naver = ()=>{ $("#nf").onsubmit=e=>{ e.preventDefault(); const f=e.target; S.naver.url=f.elements.url.value.trim(); S.naver.label=f.elements.label.value.trim()||"네이버 예약"; ["header","mbar","doctor","faqLine"].forEach(k=>S.naver[k]=f.elements[k].checked); logIt("네이버 예약 연결 설정 저장"); render(); drawNav(); toast("저장했습니다. 모든 예약 버튼이 이 주소로 연결됩니다"); }; };
+
+/* ───── 검색 설정 ───── */
+R.seo = ()=>{
+  const iss=seoIssues(); const s=S.seo;
+  const ld=[["병원 정보 (MedicalClinic)","이름, 주소, 전화, 진료시간, 지도 좌표",true],["의사 소개 (Physician)",`의료진 ${S.doctors.length}명`,true],["자주 묻는 질문 (FAQPage)",`질문 ${S.faq.length}개`,S.faq.length>0],["게시글 (Article)",`공개 글 ${S.posts.filter(p=>p.pub==="공개").length}개`,true],["탐색 경로 (BreadcrumbList)","모든 하위 페이지",true]];
+  return `
+  <div class="card" style="background:#EEF5F5;border-color:#CFE3E4"><b>AEO·GEO·SEO 초기 세팅은 수멕스가 지원합니다</b><p class="note" style="color:var(--ink)">오픈 때 아래 항목을 모두 채워 드립니다. 이후에는 글을 올릴 때 「검색용 요약」만 쓰면 나머지는 자동으로 갱신됩니다.</p></div>
+  <div class="card"><h2>검색 점검 <small>${iss.length?`${iss.length}건`:"문제 없음"}</small></h2>
+    ${iss.length?`<div class="tw"><table><thead><tr><th>항목</th><th>대상</th><th></th></tr></thead><tbody>${iss.map(x=>`<tr><td><span class="tag warn">${x.k}</span></td><td>${esc(x.t)}</td><td><button class="btn btn-l btn-s" data-p="${x.go}">고치러 가기</button></td></tr>`).join("")}</tbody></table></div>`:'<p class="on">점검할 항목이 없습니다.</p>'}</div>
+  <div class="card"><h2>페이지별 검색 제목·설명 <small>제목 60자 이하, 설명 80~160자 권장</small></h2>
+    <form id="sf">${s.pages.map((p,i)=>`<fieldset style="border:1px solid var(--line);border-radius:8px;padding:12px;margin:0 0 10px"><legend style="font-weight:700;padding:0 6px">${p.p}</legend>
+      <div class="form"><label class="full">검색 제목 <span class="len ${p.t.length>60?"over":""}" data-len="t${i}">${p.t.length}자</span><input type="text" name="t${i}" value="${esc(p.t)}"></label>
+      <label class="full">검색 설명 <span class="len ${p.d&&(p.d.length<80||p.d.length>160)?"over":""}" data-len="d${i}">${p.d.length}자</span><textarea name="d${i}" style="min-height:64px">${esc(p.d)}</textarea></label></div></fieldset>`).join("")}
+    <div class="acts"><button class="btn btn-p">제목·설명 저장</button></div></form></div>
+  <div class="grid g2">
+  <div class="card"><h2>공유 이미지·소유확인</h2><form class="form" id="vf">
+    <label class="full">대표 이미지 (카카오톡·SNS 공유, OG)<select name="og">${IMGS.map(i=>`<option ${i===s.og?"selected":""}>${i}</option>`).join("")}</select></label>
+    <label class="full">네이버 서치어드바이저 소유확인 코드<input type="text" name="naverCode" value="${esc(s.naverCode)}" placeholder="naver-site-verification 값"></label>
+    <label class="full">구글 서치콘솔 소유확인 코드<input type="text" name="googleCode" value="${esc(s.googleCode)}" placeholder="google-site-verification 값"></label>
+    <div class="full acts"><button class="btn btn-p">저장</button></div></form></div>
+  <div class="card"><h2>자동 생성 상태</h2><ul class="chk">
+    <li><span class="tag ok">자동</span><span>sitemap.xml · 페이지 ${s.pages.length+S.posts.filter(p=>p.pub==="공개").length}개 · 글을 올리면 바로 추가</span></li>
+    <li><span class="tag ok">자동</span><span>robots.txt · 관리자 화면은 검색 제외</span></li>
+    <li><span class="tag ok">자동</span><span>llms.txt · AI 검색용 병원 요약(진료과목, 의료진, 진료시간, 오시는 길, FAQ)</span></li>
+    <li><span class="tag ${s.naverCode?"ok":"warn"}">${s.naverCode?"연결":"대기"}</span><span>네이버 서치어드바이저 사이트맵 제출</span></li>
+    <li><span class="tag ${s.googleCode?"ok":"warn"}">${s.googleCode?"연결":"대기"}</span><span>구글 서치콘솔 사이트맵 제출</span></li>
+  </ul></div></div>
+  <div class="card"><h2>구조화 데이터 <small>검색엔진과 AI가 읽는 병원 정보</small></h2><ul class="chk">${ld.map(([a,b,ok])=>`<li><span class="tag ${ok?"ok":"warn"}">${ok?"정상":"비어 있음"}</span><span><b>${a}</b> <span class="off">${b}</span></span></li>`).join("")}</ul>
+  <p class="note">진료시간·의료진·FAQ 메뉴에서 저장하면 여기 값도 같이 바뀝니다.</p></div>`;
+};
+bind.seo = ()=>{
+  const f=$("#sf");
+  f.addEventListener("input",e=>{ const n=e.target.name; if(!n) return; const l=$(`[data-len="${n}"]`); const len=e.target.value.length; l.textContent=len+"자"; l.className="len"+((n[0]==="t"&&len>60)||(n[0]==="d"&&len&&(len<80||len>160))?" over":""); });
+  f.onsubmit=e=>{ e.preventDefault(); S.seo.pages.forEach((p,i)=>{ p.t=f.elements["t"+i].value; p.d=f.elements["d"+i].value; }); logIt("검색 제목·설명 저장"); render(); drawNav(); toast("저장했습니다"); };
+  $("#vf").onsubmit=e=>{ e.preventDefault(); const v=e.target; ["og","naverCode","googleCode"].forEach(k=>S.seo[k]=v.elements[k].value.trim()); render(); toast("저장했습니다"); };
+};
+
+/* ───── 통계 ───── */
+R.stats = ()=>{
+  const src=[["네이버 검색",412],["네이버 지도",268],["구글 검색",156],["직접 방문",141],["인스타그램",72],["AI 답변(ChatGPT 등)",19]]; const mx=412;
+  const top=[["오십견과 회전근개 파열 구분",233],["골종양 진료 안내",188],["진료시간·오시는 길",171],["의료진",144],["내연골종(Enchondroma)의 증상",97]];
+  return `
+  <div class="bar" style="margin-bottom:12px"><span class="tag ex">예시 숫자</span><span class="note" style="margin:0">오픈 후 GA4가 연결되면 매주 월요일 지난주 숫자로 바뀝니다.</span></div>
+  <div class="grid g4" style="margin-bottom:18px">
+    <div class="kpi"><span>지난주 방문자</span><b>1,068</b><span>전주보다 +7%</span></div>
+    <div class="kpi"><span>전화 버튼 클릭</span><b>73</b></div>
+    <div class="kpi"><span>길찾기 클릭</span><b>41</b></div>
+    <div class="kpi"><span>네이버 예약 버튼 클릭</span><b>58</b></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h2>유입 경로</h2><div class="bars">${src.map(([k,v])=>`<div><span>${k}</span><i style="width:${v/mx*100}%"></i><em>${v}</em></div>`).join("")}</div></div>
+    <div class="card"><h2>많이 본 글</h2><div class="tw"><table><tbody>${top.map(([k,v],i)=>`<tr><td class="off">${i+1}</td><td>${k}</td><td style="text-align:right">${v}</td></tr>`).join("")}</tbody></table></div></div>
+  </div>
+  <div class="card"><h2>주간 보고서</h2><p style="margin:0">매주 월요일 오전에 지난주 방문, 유입 경로, 많이 본 글, 전화·길찾기·예약 클릭을 한 장으로 정리해 관리자 메일로 보냅니다.</p>
+    <div class="acts" style="margin-top:12px"><button class="btn btn-l" data-act="rep">지난주 보고서 미리보기</button></div></div>`;
+};
+bind.stats = ()=>{ $("#view").onclick=e=>{ if(e.target.closest("[data-act=rep]")){ $("#pvbody").innerHTML=`<h2 style="margin:0 0 8px">주간 보고서 (예시)</h2><p class="note">2026-12-21 ~ 12-27</p><ul class="chk"><li><span>방문자 1,068명 (전주 +7%)</span></li><li><span>네이버 검색 유입 1위, 구글 검색 3위</span></li><li><span>전화 73 · 길찾기 41 · 네이버 예약 58</span></li><li><span>많이 본 글: 오십견과 회전근개 파열 구분</span></li></ul>`; $("#pv").showModal(); } }; };
+
+/* ───── 계정·권한 ───── */
+R.accounts = ()=>`
+  <div class="card"><div class="bar" style="margin-bottom:10px"><h2 style="margin:0">관리자 계정</h2><button class="btn btn-p" data-act="add">계정 추가</button></div>
+  <div class="tw"><table><thead><tr><th>이름</th><th>아이디</th><th>권한</th><th>2단계 인증</th><th>마지막 접속</th></tr></thead><tbody>
+  ${S.accounts.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.login)}</td><td><label class="sr" for="r${a.id}">${esc(a.name)} 권한</label><select id="r${a.id}" data-role="${a.id}" style="width:auto">${["전체 관리","글쓰기만"].map(r=>`<option ${r===a.role?"selected":""}>${r}</option>`).join("")}</select></td>
+    <td><span class="sw"><input type="checkbox" data-tfa="${a.id}" ${a.tfa?"checked":""} aria-label="${esc(a.name)} 2단계 인증"><span></span></span></td><td class="off" style="white-space:nowrap">${a.last}</td></tr>`).join("")}
+  </tbody></table></div>
+  <p class="note">전체 관리: 모든 메뉴와 계정 관리. 글쓰기만: 공지·게시판, 팝업, 휴진 달력. 전체 관리 계정은 2단계 인증을 권장합니다.</p></div>
+  <div class="card"><h2>활동 기록</h2><ul class="log">${S.log.slice(0,12).map(l=>`<li>${esc(l)}</li>`).join("")}</ul></div>`;
+bind.accounts = ()=>{
+  const v=$("#view");
+  v.onchange=e=>{ const r=e.target.closest("[data-role]"), t=e.target.closest("[data-tfa]");
+    if(r){ const a=S.accounts.find(x=>x.id==r.dataset.role); a.role=r.value; logIt(`${a.name} 권한을 「${a.role}」로 변경`); render(); toast("권한을 바꿨습니다"); }
+    if(t){ const a=S.accounts.find(x=>x.id==t.dataset.tfa); a.tfa=t.checked; logIt(`${a.name} 2단계 인증 ${a.tfa?"켬":"끔"}`); render(); toast(a.tfa?"2단계 인증을 켰습니다":"2단계 인증을 껐습니다"); } };
+  v.onclick=e=>{ if(e.target.closest("[data-act=add]")){ S.accounts.push({id:Date.now(),name:"새 담당자",login:"staff"+(S.accounts.length+1),role:"글쓰기만",tfa:false,last:"-"}); logIt("계정 추가 (초대 메일 발송)"); render(); toast("초대 메일을 보내는 화면입니다 (목업)"); } };
+};
+
+drawNav(); render();
+})();
 </script>
 </body>
 </html>
