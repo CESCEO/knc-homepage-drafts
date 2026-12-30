@@ -65,6 +65,7 @@
 </script>
 </head>
 <body>
+<!-- 예약 버튼은 모두 네이버 예약으로 연결 (assets/common.js의 NAVER_BOOKING). 지금 주소 https://naver.me/FHYfzFKO 는 네이버 지도 링크를 임시로 넣은 것. 실제 네이버 예약 URL은 병원 확인 후 교체. 예약 확인·알림 문자는 네이버 예약이 보냄. -->
 <a class="skip" href="#main">본문 바로가기</a>
 
 <header class="hd">
@@ -102,11 +103,12 @@
   <section class="quick cw" aria-label="빠른 메뉴">
     <div class="tiles">
       <div class="tile" style="--bg:#15212D">
-        <h2>첫 방문 예약상담</h2>
-        <form data-first><label class="sr" for="first-tel">연락받을 휴대폰 번호</label><span class="in" data-i="phone"><input id="first-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010 - 0000 - 0000"></span><button style="background:#3E7C83">신청</button></form>
+        <h2>첫 방문 예약</h2>
+        <p>네이버 예약에서 날짜와 시간을 고르면 확인 문자가 옵니다</p>
+        <a class="b fill" data-book href="https://naver.me/FHYfzFKO" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px">네이버 예약</a>
       </div>
-      <button class="tile" style="--bg:#30517C" type="button" data-book="kim"><img class="doc-ph" src="../assets/dr-kim.webp" alt="" width="84" height="84"><h2>김재윤 원장 진료</h2><p>어깨 · 팔꿈치 · 스포츠 손상</p></button>
-      <button class="tile" style="--bg:#3E7C83" type="button" data-book="cho"><img class="doc-ph" src="../assets/dr-cho.webp" alt="" width="84" height="84"><h2>조환성 원장 진료</h2><p>골·연부조직 종양 · 무릎</p></button>
+      <button class="tile" style="--bg:#30517C" type="button" data-book="kim"><img class="doc-ph" src="../assets/dr-kim.webp" alt="" width="84" height="84"><h2>김재윤 원장 네이버 예약</h2><p>어깨 · 팔꿈치 · 스포츠 손상</p></button>
+      <button class="tile" style="--bg:#3E7C83" type="button" data-book="cho"><img class="doc-ph" src="../assets/dr-cho.webp" alt="" width="84" height="84"><h2>조환성 원장 네이버 예약</h2><p>골·연부조직 종양 · 무릎</p></button>
       <div class="tile light" style="--bg:#EEF3F5;--tile-btn:#30517C">
         <h2>진료과/<br>질환 찾기</h2>
         <div class="search" style="max-width:none">
@@ -201,30 +203,11 @@
   <a href="https://www.instagram.com/kim.n.cho.seoul.orthopedics/" style="--q:#D6336C" data-i="insta">인스타그램</a>
   <button type="button" style="--q:#2E353F" data-top data-i="up">맨 위로</button>
 </nav>
-<nav class="mbar" aria-label="모바일 빠른 메뉴"><a href="tel:02-6933-7080" data-i="phone">전화</a><button class="on" type="button" data-book data-i="cal">진료 예약</button><a href="#visit" data-i="pin">오시는 길</a></nav>
+<nav class="mbar" aria-label="모바일 빠른 메뉴"><a href="tel:02-6933-7080" data-i="phone">전화</a><button class="on" type="button" data-book data-i="cal">네이버 예약</button><a href="#visit" data-i="pin">오시는 길</a></nav>
 
 <dialog class="pop" id="notice-popup" aria-label="병원 공지">
   <img src="../assets/popup-2027.webp" alt="진료 요일 변경 안내: 2027년 1월부터 김재윤 원장 목요일 진료·수요일 휴진, 조환성 원장 수요일 진료·목요일 휴진" width="450" height="450">
   <form method="dialog"><button value="today">오늘 하루 보지 않기</button><button value="close" autofocus>닫기</button></form>
-</dialog>
-
-<dialog class="book" id="booking" aria-labelledby="book-title" closedby="none">
-  <header><h1 id="book-title">진료 예약 신청</h1><form method="dialog"><button class="x" aria-label="닫기">×</button></form></header>
-  <form novalidate>
-    <div class="row2">
-      <div class="field"><label for="bk-name">이름</label><input id="bk-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="bk-tel">휴대폰 번호</label><input id="bk-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required pattern="01[0-9]-?[0-9]{3,4}-?[0-9]{4}"></div>
-    </div>
-    <div class="row2">
-      <div class="field"><label for="bk-doc">원장님</label><select id="bk-doc" name="doctor"><option value="">상관없음</option><option value="kim">김재윤 대표원장</option><option value="cho">조환성 대표원장</option></select></div>
-      <div class="field"><label for="bk-date">희망 날짜</label><input id="bk-date" type="date" name="date" required></div>
-    </div>
-    <fieldset class="field"><legend>희망 시간</legend><div class="radios"><label><input type="radio" name="time" value="am" checked> 오전</label><label><input type="radio" name="time" value="pm"> 오후</label></div></fieldset>
-    <div class="field"><label for="bk-memo">불편한 곳 (선택)</label><textarea id="bk-memo" name="memo" rows="3" placeholder="예: 오른쪽 어깨가 밤에 아픕니다"></textarea></div>
-    <label class="agree"><input type="checkbox" required> 예약 확인 연락을 위해 이름과 연락처를 수집하는 데 동의합니다.</label>
-    <div class="acts"><button class="b" type="submit" value="cancel" formmethod="dialog" formnovalidate>취소</button><button class="b fill" type="submit">예약 신청</button></div>
-  </form>
-  <div class="book-done" hidden><h2 style="color:var(--brand)">예약 신청을 받았습니다</h2><p>병원에서 확인 전화를 드리면 예약이 확정됩니다.<br><small>(시안 화면이라 실제로 전송되지 않습니다)</small></p><form method="dialog"><button class="b fill">확인</button></form></div>
 </dialog>
 
 <dialog class="mega" id="drawer" aria-labelledby="mega-title" closedby="any">
@@ -232,7 +215,7 @@
   <nav>
     <section><h2>병원 소개</h2><ul><li><a href="#doctors">인사말</a></li><li><a href="#doctors">의료진</a></li><li><a href="#clinics">병원 둘러보기</a></li><li><a href="#visit">오시는 길</a></li></ul></section>
     <section><h2>진료과</h2><ul><li><a href="#clinics">어깨</a></li><li><a href="#clinics">무릎</a></li><li><a href="#clinics">팔꿈치·손</a></li><li><a href="#clinics">척추</a></li><li><a href="#clinics">골·연부조직 종양</a></li></ul></section>
-    <section><h2>진료 안내</h2><ul><li><a href="#visit">진료시간</a></li><li><a href="#schedule">외래진료일정표</a></li><li><a href="#booking" data-book>진료 예약</a></li><li><a href="#clinics">입원 안내</a></li><li><a href="#info">비급여 진료비</a></li></ul></section>
+    <section><h2>진료 안내</h2><ul><li><a href="#visit">진료시간</a></li><li><a href="#schedule">외래진료일정표</a></li><li><a href="#booking" data-book>네이버 예약</a></li><li><a href="#clinics">입원 안내</a></li><li><a href="#info">비급여 진료비</a></li></ul></section>
     <section><h2>건강 정보</h2><ul><li><a href="#info">건강 칼럼</a></li><li><a href="#info">치료 사례</a></li><li><a href="#info">자주 묻는 질문</a></li></ul></section>
     <section><h2>병원 소식</h2><ul><li><a href="#info">공지사항</a></li><li><a href="#info">증명서 발급</a></li><li><a href="https://blog.naver.com/kimncho_seoul">네이버 블로그</a></li><li><a href="https://www.instagram.com/kim.n.cho.seoul.orthopedics/">인스타그램</a></li></ul></section>
   </nav>
